@@ -105,13 +105,9 @@ class _ParentZoneScreenState extends State<ParentZoneScreen> {
   }
 
   Future<void> _import(String targetId, String targetName) async {
-    final picked = await FilePicker.platform.pickFiles(withData: true);
-    if (picked == null || picked.files.isEmpty) return;
-    final bytes = picked.files.first.bytes;
-    if (bytes == null) {
-      _snack('That file could not be read.');
-      return;
-    }
+    final picked = await FilePicker.pickFiles();
+    if (picked.isEmpty) return;
+    final bytes = await picked.first.readAsBytes();
     final text = utf8.decode(bytes, allowMalformed: true);
     if (!isValidExportJson(text)) {
       _snack('That file is not a progress export from this app.');

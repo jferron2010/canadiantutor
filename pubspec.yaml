@@ -39,8 +39,12 @@ dependencies:
   crypto: ^3.0.6
   pdf: ^3.11.3
   printing: ^5.14.2
-  share_plus: ^10.1.4
-  file_picker: ^8.1.7
+  # 13.x: required by file_picker 13 (win32 6); shareXFiles API unchanged.
+  share_plus: ^13.3.1
+  # 13.x: the 8.x AAR was compiled against Android API 34 while its
+  # flutter_plugin_android_lifecycle dependency requires compileSdk 36,
+  # which broke the release APK build in CI (checkReleaseAarMetadata).
+  file_picker: ^13.5.0
   web: ^1.1.1
 
 dev_dependencies:

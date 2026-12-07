@@ -617,7 +617,7 @@ class SpriteDetailScreen extends StatelessWidget {
                             width: 220,
                             height: 220,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) =>
+                            errorBuilder: (_, _, _) =>
                                 const SizedBox.shrink(),
                           ),
                         ),

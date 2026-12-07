@@ -39,7 +39,7 @@ class ThemePickerScreen extends StatelessWidget {
                       pack.heroArt!,
                       height: 130,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
                     ),
                   ListTile(
                     contentPadding: const EdgeInsets.symmetric(
@@ -108,7 +108,7 @@ class DetectiveCaseScreen extends StatelessWidget {
             child: Image.asset(
               'assets/art/detective_board.png',
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
           const SizedBox(height: 16),
@@ -231,7 +231,7 @@ class GardenScreen extends StatelessWidget {
             child: Image.asset(
               'assets/art/garden_bg.png',
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
           const SizedBox(height: 16),
@@ -251,7 +251,7 @@ class GardenScreen extends StatelessWidget {
                     width: 72,
                     height: 72,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   ),
                 ),
             ],

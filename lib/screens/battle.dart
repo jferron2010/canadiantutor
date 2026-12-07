@@ -1166,7 +1166,7 @@ class _BattleScreenState extends State<BattleScreen>
             height: 92,
             width: double.infinity,
             fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
           ),
         ),
         const SizedBox(height: 12),

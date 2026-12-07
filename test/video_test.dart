@@ -107,23 +107,22 @@ Future<void> _pumpFrames(WidgetTester tester) async {
 
 void main() {
   group('video map', () {
-    test('there are 117 videos', () {
-      expect(topicVideos.length, 117);
+    test('there are 302 videos', () {
+      expect(topicVideos.length, 302);
     });
 
     test('every lesson topic resolves to exactly one video', () {
-      // Videos are curated for the ported grades 5 to 7 lessons.
-      // Other grades show no video button until theirs are made.
-      final ported = allLessons.where(
-          (l) => l.grade.number >= 5 && l.grade.number <= 7);
-      for (final lesson in ported) {
+      // Every topic in every grade carries one curated video.
+      for (final lesson in allLessons) {
         final matches = topicVideos
             .where((v) => v.grade == lesson.grade && v.topic == lesson.topic)
             .toList();
-        expect(matches.length, 1,
-            reason: '${lesson.grade.label} ${lesson.topic}');
-        expect(matches.single.strand, lesson.strand,
-            reason: lesson.topic);
+        expect(
+          matches.length,
+          1,
+          reason: '${lesson.grade.label} ${lesson.topic}',
+        );
+        expect(matches.single.strand, lesson.strand, reason: lesson.topic);
         expect(videoFor(lesson.grade, lesson.topic), matches.single);
       }
     });
@@ -131,8 +130,11 @@ void main() {
     test('every video entry matches a lesson', () {
       for (final video in topicVideos) {
         final lesson = lessonFor(video.grade, video.topic);
-        expect(lesson, isNotNull,
-            reason: '${video.grade.label} ${video.topic}');
+        expect(
+          lesson,
+          isNotNull,
+          reason: '${video.grade.label} ${video.topic}',
+        );
         expect(lesson!.strand, video.strand, reason: video.topic);
       }
     });
@@ -140,27 +142,31 @@ void main() {
     test('every video id is 11 characters from the YouTube alphabet', () {
       final pattern = RegExp(r'^[A-Za-z0-9_-]{11}$');
       for (final video in topicVideos) {
-        expect(pattern.hasMatch(video.videoId), isTrue,
-            reason: '${video.topic}: ${video.videoId}');
+        expect(
+          pattern.hasMatch(video.videoId),
+          isTrue,
+          reason: '${video.topic}: ${video.videoId}',
+        );
         expect(video.title.trim(), isNotEmpty, reason: video.topic);
         expect(video.channel.trim(), isNotEmpty, reason: video.topic);
       }
     });
 
     test('key topics carry their mapped videos', () {
-      expect(videoFor(GradeLevel.six, 'Long division')!.videoId,
-          'HdU_rf7eMTI');
+      expect(videoFor(GradeLevel.six, 'Long division')!.videoId, 'HdU_rf7eMTI');
       expect(
-          videoFor(GradeLevel.seven, 'Multiplying 4 digit numbers')!.videoId,
-          'RVYwunbpMHA');
+        videoFor(GradeLevel.seven, 'Multiplying 4 digit numbers')!.videoId,
+        'RVYwunbpMHA',
+      );
       // The two foundational fallbacks ship as mapped.
       expect(
-          videoFor(GradeLevel.seven, 'Exchange rates, Canadian to US')!
-              .videoId,
-          '-5x6j_P1OSI');
+        videoFor(GradeLevel.seven, 'Exchange rates, Canadian to US')!.videoId,
+        '-5x6j_P1OSI',
+      );
       expect(
-          videoFor(GradeLevel.seven, 'Numbers between two amounts')!.videoId,
-          '33_Gx-dof7I');
+        videoFor(GradeLevel.seven, 'Numbers between two amounts')!.videoId,
+        '33_Gx-dof7I',
+      );
     });
 
     test('display strings carry no dashes', () {
@@ -170,8 +176,10 @@ void main() {
         expect(s.contains(' - '), isFalse, reason: 'spaced hyphen in: $s');
       }
       final longDivision = videoFor(GradeLevel.six, 'Long division')!;
-      expect(longDivision.displayTitle,
-          'Math Antics: Long Division with 2-Digit Divisors');
+      expect(
+        longDivision.displayTitle,
+        'Math Antics: Long Division with 2-Digit Divisors',
+      );
       expect(longDivision.displayChannel, 'Math Antics');
     });
   });
@@ -201,14 +209,14 @@ void main() {
       await _pumpFrames(tester);
     }
 
-    testWidgets('lesson shows Watch a video and opens the video screen',
-        (tester) async {
+    testWidgets('lesson shows Watch a video and opens the video screen', (
+      tester,
+    ) async {
       await pumpLesson(tester, _readyStub);
 
       expect(find.text('Watch a video'), findsOneWidget);
       expect(
-        find.text(
-            'A video from Math Antics explains this topic another way.'),
+        find.text('A video from Math Antics explains this topic another way.'),
         findsOneWidget,
       );
 
@@ -232,8 +240,9 @@ void main() {
       expect(find.text('How it works'), findsOneWidget);
     });
 
-    testWidgets('offline branch shows the message and Try again retries',
-        (tester) async {
+    testWidgets('offline branch shows the message and Try again retries', (
+      tester,
+    ) async {
       var builds = 0;
       Widget countingErrorStub({
         Key? key,
@@ -270,8 +279,9 @@ void main() {
       expect(find.text('This video needs internet.'), findsOneWidget);
     });
 
-    testWidgets('a player that never readies falls back after the timeout',
-        (tester) async {
+    testWidgets('a player that never readies falls back after the timeout', (
+      tester,
+    ) async {
       Widget silentStub({
         Key? key,
         required TopicVideo video,

@@ -1,5 +1,13 @@
-// Draws one sprite with a high fidelity renderer over the
-// original 16 by 16 grids: each cell supersamples 3 by 3,
+// Draws one sprite. When the sprite has generated
+// illustrated artwork (see sprite_art.dart), the portrait
+// renders in a rarity framed tile over the rarity aura,
+// with the same animation transforms as the pixel art:
+// idle bob and breathing, attack lunge, hurt flash, faint
+// drop, victory hop. Locked sprites render as a dark
+// shadowed portrait. Sprites without artwork, and any
+// sprite whose asset fails to load, fall back to the high
+// fidelity pixel renderer below: each cell supersamples 3
+// by 3,
 // corners are cut where the silhouette turns, a bold near
 // black outline wraps the shape, cel shading lights the top
 // and left bands and shades the bottom and right, seams
@@ -23,6 +31,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'catalog.dart';
+import 'sprite_art.dart';
 
 /// Dark backdrop colour behind sprites.
 const Color spriteBackdrop = Color(0xFF141824);
@@ -211,17 +220,32 @@ class _SpriteViewState extends State<SpriteView> with TickerProviderStateMixin {
         break;
     }
 
-    Widget paint = CustomPaint(
-      size: Size.square(size),
-      painter: _SpritePainter(
+    final artAsset = spriteArtAsset(widget.sprite);
+    Widget paint;
+    if (artAsset == null) {
+      paint = CustomPaint(
+        size: Size.square(size),
+        painter: _SpritePainter(
+          sprite: widget.sprite,
+          locked: widget.locked,
+          blink: blink.clamp(0, 1),
+          flash: flash.clamp(0, 1),
+          pulse: pulse,
+          animated: widget.animated || state != SpriteAnimState.idle,
+        ),
+      );
+    } else {
+      paint = _ArtFrame(
         sprite: widget.sprite,
+        asset: artAsset,
+        size: size,
         locked: widget.locked,
         blink: blink.clamp(0, 1),
         flash: flash.clamp(0, 1),
         pulse: pulse,
         animated: widget.animated || state != SpriteAnimState.idle,
-      ),
-    );
+      );
+    }
     if (opacity < 1) {
       paint = Opacity(opacity: opacity, child: paint);
     }
@@ -377,6 +401,183 @@ _SpriteArt _buildArt(SpriteDef sprite, bool locked) {
   return _SpriteArt(subs, glowCentres);
 }
 
+/// Aura strength for a rarity, shared by the pixel painter
+/// and the illustrated art frame.
+double _auraAlphaFor(
+  Rarity rarity, {
+  required bool locked,
+  required double pulse,
+  required bool animated,
+}) {
+  final base = switch (rarity) {
+    Rarity.common => 0.10,
+    Rarity.rare => 0.16,
+    Rarity.epic => 0.22,
+    Rarity.legendary => 0.30,
+  };
+  final lockedScale = locked ? 0.35 : 1.0;
+  final breathe = animated ? 0.06 * pulse : 0.0;
+  return (base + breathe) * lockedScale;
+}
+
+/// Paints only the rarity aura disc, used behind the
+/// illustrated art frame.
+class _AuraPainter extends CustomPainter {
+  final SpriteDef sprite;
+  final bool locked;
+  final double pulse;
+  final bool animated;
+
+  const _AuraPainter({
+    required this.sprite,
+    required this.locked,
+    required this.pulse,
+    required this.animated,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final glow = sprite.glowColor;
+    final centre = Offset(size.width / 2, size.height / 2);
+    final alpha = _auraAlphaFor(
+      sprite.rarity,
+      locked: locked,
+      pulse: pulse,
+      animated: animated,
+    );
+    final auraPaint = Paint()
+      ..shader =
+          RadialGradient(
+            colors: [glow.withValues(alpha: alpha), glow.withValues(alpha: 0)],
+          ).createShader(
+            Rect.fromCircle(center: centre, radius: size.width * 0.52),
+          );
+    canvas.drawCircle(centre, size.width * 0.52, auraPaint);
+  }
+
+  @override
+  bool shouldRepaint(_AuraPainter oldDelegate) {
+    return oldDelegate.sprite != sprite ||
+        oldDelegate.locked != locked ||
+        oldDelegate.pulse != pulse ||
+        oldDelegate.animated != animated;
+  }
+}
+
+/// The illustrated portrait for a sprite, framed with a
+/// rarity coloured border over the rarity aura. Locked
+/// sprites render as a dark shadowed portrait, so the
+/// collection mystery survives the art upgrade. The hurt
+/// flash whitens the portrait the same way it whitens the
+/// pixel art. If the asset fails to load, the pixel painter
+/// draws the sprite instead, so a surface never breaks.
+class _ArtFrame extends StatelessWidget {
+  final SpriteDef sprite;
+  final String asset;
+  final double size;
+  final bool locked;
+  final double blink;
+  final double flash;
+  final double pulse;
+  final bool animated;
+
+  const _ArtFrame({
+    required this.sprite,
+    required this.asset,
+    required this.size,
+    required this.locked,
+    required this.blink,
+    required this.flash,
+    required this.pulse,
+    required this.animated,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dpr = MediaQuery.maybeOf(context)?.devicePixelRatio ?? 3.0;
+    final cache = (size * dpr).ceil().clamp(64, 768);
+    Widget image = Image.asset(
+      asset,
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+      filterQuality: FilterQuality.high,
+      cacheWidth: cache,
+      cacheHeight: cache,
+      gaplessPlayback: true,
+      errorBuilder: (_, _, _) => CustomPaint(
+        size: Size.square(size),
+        painter: _SpritePainter(
+          sprite: sprite,
+          locked: locked,
+          blink: blink,
+          flash: flash,
+          pulse: pulse,
+          animated: animated,
+        ),
+      ),
+    );
+    if (locked) {
+      // Shadow the portrait down to a dark blue grey
+      // silhouette tone, close to spriteSilhouette, with
+      // only the faintest detail showing through.
+      image = ColorFiltered(
+        colorFilter: const ColorFilter.matrix(<double>[
+          0.07, 0.07, 0.07, 0, 26,
+          0.07, 0.07, 0.08, 0, 30,
+          0.09, 0.09, 0.11, 0, 44,
+          0, 0, 0, 1, 0,
+        ]),
+        child: image,
+      );
+    }
+    if (flash > 0) {
+      final lift = flash * 210;
+      image = ColorFiltered(
+        colorFilter: ColorFilter.matrix(<double>[
+          1, 0, 0, 0, lift,
+          0, 1, 0, 0, lift,
+          0, 0, 1, 0, lift,
+          0, 0, 0, 1, 0,
+        ]),
+        child: image,
+      );
+    }
+    final radius = BorderRadius.circular(size * 0.16);
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(
+        children: [
+          CustomPaint(
+            size: Size.square(size),
+            painter: _AuraPainter(
+              sprite: sprite,
+              locked: locked,
+              pulse: pulse,
+              animated: animated,
+            ),
+          ),
+          Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              border: Border.all(
+                color: sprite.rarity.color.withValues(
+                  alpha: locked ? 0.25 : 0.75,
+                ),
+                width: math.max(1.5, size * 0.02),
+              ),
+            ),
+            child: ClipRRect(borderRadius: radius, child: image),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _SpritePainter extends CustomPainter {
   final SpriteDef sprite;
   final bool locked;
@@ -394,17 +595,12 @@ class _SpritePainter extends CustomPainter {
     required this.animated,
   });
 
-  double get _auraAlpha {
-    final base = switch (sprite.rarity) {
-      Rarity.common => 0.10,
-      Rarity.rare => 0.16,
-      Rarity.epic => 0.22,
-      Rarity.legendary => 0.30,
-    };
-    final lockedScale = locked ? 0.35 : 1.0;
-    final breathe = animated ? 0.06 * pulse : 0.0;
-    return (base + breathe) * lockedScale;
-  }
+  double get _auraAlpha => _auraAlphaFor(
+    sprite.rarity,
+    locked: locked,
+    pulse: pulse,
+    animated: animated,
+  );
 
   @override
   void paint(Canvas canvas, Size size) {

@@ -1,0 +1,462 @@
+[
+ {
+  "id": "volt_pup",
+  "name": "Volt Pup",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Static Bite",
+  "champ": null
+ },
+ {
+  "id": "rust_runner",
+  "name": "Rust Runner",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Scrap Dash",
+  "champ": null
+ },
+ {
+  "id": "shadow_kit",
+  "name": "Shadow Kit",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Umbra Pounce",
+  "champ": null
+ },
+ {
+  "id": "iron_beetle",
+  "name": "Iron Beetle",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Anvil Charge",
+  "champ": null
+ },
+ {
+  "id": "circuit_crow",
+  "name": "Circuit Crow",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#C07BFF",
+   "#6E3BB8",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#6E3BB8",
+  "move": "Glitch Dive",
+  "champ": null
+ },
+ {
+  "id": "ember_viper",
+  "name": "Ember Viper",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF4A3D",
+   "#B81E14",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E14",
+  "move": "Cinder Strike",
+  "champ": null
+ },
+ {
+  "id": "bolt_bat",
+  "name": "Bolt Bat",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Sonic Wing",
+  "champ": null
+ },
+ {
+  "id": "scrap_wolf",
+  "name": "Scrap Wolf",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Junkyard Howl",
+  "champ": null
+ },
+ {
+  "id": "copper_cub",
+  "name": "Copper Cub",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Copper Snap",
+  "champ": null
+ },
+ {
+  "id": "dusk_drone",
+  "name": "Dusk Drone",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#C07BFF",
+   "#6E3BB8",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#6E3BB8",
+  "move": "Dusk Pulse",
+  "champ": null
+ },
+ {
+  "id": "pebble_bot",
+  "name": "Pebble Bot",
+  "rarity": "common",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Pebble Slam",
+  "champ": null
+ },
+ {
+  "id": "early_sunny_chick",
+  "name": "Sunny Chick",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#F2B544",
+   "#D98E1B",
+   "#FFD97A",
+   "#FFF0C0",
+   "#FFE45E",
+   "#F08A00",
+   "#F7F9FF",
+   "#FF7A59",
+   "#7A5A24"
+  ],
+  "glow": "#F08A00",
+  "move": "Sunbeam Peck",
+  "champ": null
+ },
+ {
+  "id": "early_button_mouse",
+  "name": "Button Mouse",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#E86A92",
+   "#C24A74",
+   "#F79BBB",
+   "#FFD3E2",
+   "#FF5E8A",
+   "#D12E66",
+   "#F7F9FF",
+   "#FFD23D",
+   "#8A3A5C"
+  ],
+  "glow": "#D12E66",
+  "move": "Button Nudge",
+  "champ": null
+ },
+ {
+  "id": "early_maple_mole",
+  "name": "Maple Mole",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#E8A63A",
+   "#C27E1B",
+   "#F7C873",
+   "#FFEFC9",
+   "#FFE45E",
+   "#F08A00",
+   "#F7F9FF",
+   "#E85E7A",
+   "#8A6224"
+  ],
+  "glow": "#F08A00",
+  "move": "Tunnel Bump",
+  "champ": null
+ },
+ {
+  "id": "early_pudding_frog",
+  "name": "Pudding Frog",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#5FC98A",
+   "#3AA366",
+   "#93E3B4",
+   "#D6F7E2",
+   "#7CFF6B",
+   "#35C94A",
+   "#F7F9FF",
+   "#FF8A5E",
+   "#2F7A4C"
+  ],
+  "glow": "#35C94A",
+  "move": "Pudding Hop",
+  "champ": null
+ },
+ {
+  "id": "early_acorn_squirrel",
+  "name": "Acorn Squirrel",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#F79B6A",
+   "#D1703A",
+   "#FFB98F",
+   "#FFE3D1",
+   "#FFC45E",
+   "#F08A1B",
+   "#F7F9FF",
+   "#5EC8E8",
+   "#8A5A3A"
+  ],
+  "glow": "#F08A1B",
+  "move": "Acorn Toss",
+  "champ": null
+ },
+ {
+  "id": "early_bubble_fish",
+  "name": "Bubble Fish",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#5EA8E8",
+   "#3A78C2",
+   "#93C8F7",
+   "#D6EBFF",
+   "#5EE8FF",
+   "#1B9BC2",
+   "#F7F9FF",
+   "#FFD23D",
+   "#2F5C8A"
+  ],
+  "glow": "#1B9BC2",
+  "move": "Bubble Pop",
+  "champ": null
+ },
+ {
+  "id": "early_clover_bunny",
+  "name": "Clover Bunny",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#7AC25E",
+   "#54963A",
+   "#A6DE8F",
+   "#E4F7D6",
+   "#D2FF5E",
+   "#8AC21B",
+   "#F7F9FF",
+   "#FFE45E",
+   "#4C7A2F"
+  ],
+  "glow": "#8AC21B",
+  "move": "Clover Kick",
+  "champ": null
+ },
+ {
+  "id": "early_dandelion_lamb",
+  "name": "Dandelion Lamb",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#D9B878",
+   "#B8934A",
+   "#F0DCA6",
+   "#FFF6DC",
+   "#FFE45E",
+   "#F0A500",
+   "#F7F9FF",
+   "#E86A92",
+   "#8A743A"
+  ],
+  "glow": "#F0A500",
+  "move": "Fluff Charge",
+  "champ": null
+ },
+ {
+  "id": "early_berry_bird",
+  "name": "Berry Bird",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#A678E8",
+   "#7E4AC2",
+   "#C4A0F7",
+   "#EAD9FF",
+   "#E45EFF",
+   "#B02ED1",
+   "#F7F9FF",
+   "#5EFFD2",
+   "#5C3A8A"
+  ],
+  "glow": "#B02ED1",
+  "move": "Berry Swoop",
+  "champ": null
+ },
+ {
+  "id": "early_tumble_hedgehog",
+  "name": "Tumble Hedgehog",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#E8A63A",
+   "#C27E1B",
+   "#F7C873",
+   "#FFEFC9",
+   "#FFE45E",
+   "#F08A00",
+   "#F7F9FF",
+   "#E85E7A",
+   "#8A6224"
+  ],
+  "glow": "#F08A00",
+  "move": "Tumble Roll",
+  "champ": null
+ },
+ {
+  "id": "early_muffin_owl",
+  "name": "Muffin Owl",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#B48FE8",
+   "#8A63C2",
+   "#D2B8F7",
+   "#F0E4FF",
+   "#FF8AF2",
+   "#D14AC2",
+   "#F7F9FF",
+   "#8AFFE4",
+   "#6B4A8A"
+  ],
+  "glow": "#D14AC2",
+  "move": "Muffin Hoot",
+  "champ": null
+ },
+ {
+  "id": "early_poppy_snail",
+  "name": "Poppy Snail",
+  "rarity": "common",
+  "band": "early",
+  "colors": [
+   "#F2705E",
+   "#C24A3A",
+   "#F79B8F",
+   "#FFDCD6",
+   "#FFB35E",
+   "#F07B1B",
+   "#F7F9FF",
+   "#5EE8FF",
+   "#8A4038"
+  ],
+  "glow": "#F07B1B",
+  "move": "Poppy Slide",
+  "champ": null
+ }
+]

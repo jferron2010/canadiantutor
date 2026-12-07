@@ -1,0 +1,242 @@
+[
+ {
+  "id": "sen_ink_imp",
+  "name": "Ink Imp",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#3DF2FF",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Tidal Crash",
+  "champ": null
+ },
+ {
+  "id": "sen_prism_moth",
+  "name": "Prism Moth",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF4FA3",
+   "#B81E66",
+   "#EDF1FA",
+   "#3DF2FF",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E66",
+  "move": "Starfall Strike",
+  "champ": null
+ },
+ {
+  "id": "sen_brass_scarab",
+  "name": "Brass Scarab",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FFD23D",
+   "#B8860B",
+   "#EDF1FA",
+   "#FF8A2A",
+   "#1A1F2E"
+  ],
+  "glow": "#B8860B",
+  "move": "Thorn Volley",
+  "champ": null
+ },
+ {
+  "id": "sen_glass_newt",
+  "name": "Glass Newt",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Echo Howl",
+  "champ": null
+ },
+ {
+  "id": "sen_rune_mouse",
+  "name": "Rune Mouse",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#C07BFF",
+   "#6E3BB8",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#6E3BB8",
+  "move": "Arc Slash",
+  "champ": null
+ },
+ {
+  "id": "sen_orbit_imp",
+  "name": "Orbit Imp",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Core Burst",
+  "champ": null
+ },
+ {
+  "id": "sen_quartz_crab",
+  "name": "Quartz Crab",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#FF4A3D",
+   "#B81E14",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E14",
+  "move": "Rift Pounce",
+  "champ": null
+ },
+ {
+  "id": "sen_verse_wren",
+  "name": "Verse Wren",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#3DF2FF",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Storm Charge",
+  "champ": null
+ },
+ {
+  "id": "sen_lemma_lizard",
+  "name": "Lemma Lizard",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#FF4FA3",
+   "#B81E66",
+   "#EDF1FA",
+   "#3DF2FF",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E66",
+  "move": "Prism Barrage",
+  "champ": null
+ },
+ {
+  "id": "sen_axiom_ant",
+  "name": "Axiom Ant",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#FFD23D",
+   "#B8860B",
+   "#EDF1FA",
+   "#FF8A2A",
+   "#1A1F2E"
+  ],
+  "glow": "#B8860B",
+  "move": "Grave Slam",
+  "champ": null
+ },
+ {
+  "id": "sen_cipher_beetle",
+  "name": "Cipher Beetle",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#22332B",
+   "#3F5A48",
+   "#6B8A76",
+   "#C3D8C9",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Void Rend",
+  "champ": null
+ },
+ {
+  "id": "sen_opal_serpent",
+  "name": "Opal Serpent",
+  "rarity": "common",
+  "band": "senior",
+  "colors": [
+   "#22332B",
+   "#3F5A48",
+   "#6B8A76",
+   "#C3D8C9",
+   "#C07BFF",
+   "#6E3BB8",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#6E3BB8",
+  "move": "Blaze Rush",
+  "champ": null
+ }
+]

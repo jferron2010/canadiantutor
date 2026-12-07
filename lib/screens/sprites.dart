@@ -15,7 +15,6 @@ import '../sprite_skills.dart';
 import '../sprites/accomplishments.dart';
 import '../sprites/catalog.dart';
 import '../sprites/sprite_view.dart';
-import '../battle/boss_art.dart';
 import '../theme/game_theme.dart';
 import 'battle.dart';
 import 'companion.dart';
@@ -608,20 +607,6 @@ class SpriteDetailScreen extends StatelessWidget {
                         locked: !owned,
                         animated: true,
                       ),
-                      if (owned && champPortraitAsset(sprite) != null) ...[
-                        const SizedBox(height: 16),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(14),
-                          child: Image.asset(
-                            champPortraitAsset(sprite)!,
-                            width: 220,
-                            height: 220,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) =>
-                                const SizedBox.shrink(),
-                          ),
-                        ),
-                      ],
                       const SizedBox(height: 16),
                       Text(
                         owned ? sprite.name : lockedName,

@@ -1,0 +1,462 @@
+[
+ {
+  "id": "razor_circuit",
+  "name": "Razor Circuit",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Razor Tail",
+  "champ": null
+ },
+ {
+  "id": "voidfang",
+  "name": "Voidfang",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#C07BFF",
+   "#6E3BB8",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#6E3BB8",
+  "move": "Void Rend",
+  "champ": null
+ },
+ {
+  "id": "night_circuit",
+  "name": "Night Circuit",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Neon Ambush",
+  "champ": null
+ },
+ {
+  "id": "plasma_wyrm",
+  "name": "Plasma Wyrm",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF4FA3",
+   "#B81E66",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E66",
+  "move": "Plasma Coil",
+  "champ": null
+ },
+ {
+  "id": "ghost_reactor",
+  "name": "Ghost Reactor",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Core Meltdown",
+  "champ": null
+ },
+ {
+  "id": "steel_mantis",
+  "name": "Steel Mantis",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Twin Guillotine",
+  "champ": null
+ },
+ {
+  "id": "neon_raptor",
+  "name": "Neon Raptor",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Afterburner Rush",
+  "champ": null
+ },
+ {
+  "id": "hex_hound",
+  "name": "Hex Hound",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#C07BFF",
+   "#6E3BB8",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#6E3BB8",
+  "move": "Hex Howl",
+  "champ": null
+ },
+ {
+  "id": "volt_hare",
+  "name": "Volt Hare",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Volt Leap",
+  "champ": null
+ },
+ {
+  "id": "prism_fox",
+  "name": "Prism Fox",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF4FA3",
+   "#B81E66",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E66",
+  "move": "Prism Shard",
+  "champ": null
+ },
+ {
+  "id": "tide_serpent",
+  "name": "Tide Serpent",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Tide Coil",
+  "champ": null
+ },
+ {
+  "id": "ember_hawk",
+  "name": "Ember Hawk",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Ember Dive",
+  "champ": null
+ },
+ {
+  "id": "core_archive_fox",
+  "name": "Archive Fox",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#22332B",
+   "#3F5A48",
+   "#6B8A76",
+   "#C3D8C9",
+   "#FFD23D",
+   "#B8860B",
+   "#EDF1FA",
+   "#FF8A2A",
+   "#1A1F2E"
+  ],
+  "glow": "#B8860B",
+  "move": "Arc Slash",
+  "champ": null
+ },
+ {
+  "id": "core_voyage_turtle",
+  "name": "Voyage Turtle",
+  "rarity": "rare",
+  "band": "core",
+  "colors": [
+   "#2E2A45",
+   "#4E4770",
+   "#7E76A6",
+   "#C9C3E4",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Core Burst",
+  "champ": null
+ },
+ {
+  "id": "early_twinkle_fox",
+  "name": "Twinkle Fox",
+  "rarity": "rare",
+  "band": "early",
+  "colors": [
+   "#F2705E",
+   "#C24A3A",
+   "#F79B8F",
+   "#FFDCD6",
+   "#FFB35E",
+   "#F07B1B",
+   "#F7F9FF",
+   "#5EE8FF",
+   "#8A4038"
+  ],
+  "glow": "#F07B1B",
+  "move": "Twinkle Dash",
+  "champ": null
+ },
+ {
+  "id": "early_prism_trout",
+  "name": "Prism Trout",
+  "rarity": "rare",
+  "band": "early",
+  "colors": [
+   "#5EA8E8",
+   "#3A78C2",
+   "#93C8F7",
+   "#D6EBFF",
+   "#5EE8FF",
+   "#1B9BC2",
+   "#F7F9FF",
+   "#FFD23D",
+   "#2F5C8A"
+  ],
+  "glow": "#1B9BC2",
+  "move": "Prism Splash",
+  "champ": null
+ },
+ {
+  "id": "early_moon_moth",
+  "name": "Moon Moth",
+  "rarity": "rare",
+  "band": "early",
+  "colors": [
+   "#B48FE8",
+   "#8A63C2",
+   "#D2B8F7",
+   "#F0E4FF",
+   "#FF8AF2",
+   "#D14AC2",
+   "#F7F9FF",
+   "#8AFFE4",
+   "#6B4A8A"
+  ],
+  "glow": "#D14AC2",
+  "move": "Moon Dust",
+  "champ": null
+ },
+ {
+  "id": "early_coral_crab",
+  "name": "Coral Crab",
+  "rarity": "rare",
+  "band": "early",
+  "colors": [
+   "#F2705E",
+   "#C24A3A",
+   "#F79B8F",
+   "#FFDCD6",
+   "#FFB35E",
+   "#F07B1B",
+   "#F7F9FF",
+   "#5EE8FF",
+   "#8A4038"
+  ],
+  "glow": "#F07B1B",
+  "move": "Coral Snap",
+  "champ": null
+ },
+ {
+  "id": "early_willow_deer",
+  "name": "Willow Deer",
+  "rarity": "rare",
+  "band": "early",
+  "colors": [
+   "#7AC25E",
+   "#54963A",
+   "#A6DE8F",
+   "#E4F7D6",
+   "#D2FF5E",
+   "#8AC21B",
+   "#F7F9FF",
+   "#FFE45E",
+   "#4C7A2F"
+  ],
+  "glow": "#8AC21B",
+  "move": "Willow Stomp",
+  "champ": null
+ },
+ {
+  "id": "early_honey_cub",
+  "name": "Honey Cub",
+  "rarity": "rare",
+  "band": "early",
+  "colors": [
+   "#E8A63A",
+   "#C27E1B",
+   "#F7C873",
+   "#FFEFC9",
+   "#FFE45E",
+   "#F08A00",
+   "#F7F9FF",
+   "#E85E7A",
+   "#8A6224"
+  ],
+  "glow": "#F08A00",
+  "move": "Honey Hug",
+  "champ": null
+ },
+ {
+  "id": "early_glow_firefly",
+  "name": "Glow Firefly",
+  "rarity": "rare",
+  "band": "early",
+  "colors": [
+   "#F2B544",
+   "#D98E1B",
+   "#FFD97A",
+   "#FFF0C0",
+   "#FFE45E",
+   "#F08A00",
+   "#F7F9FF",
+   "#FF7A59",
+   "#7A5A24"
+  ],
+  "glow": "#F08A00",
+  "move": "Glow Blink",
+  "champ": null
+ },
+ {
+  "id": "early_velvet_bat",
+  "name": "Velvet Bat",
+  "rarity": "rare",
+  "band": "early",
+  "colors": [
+   "#A678E8",
+   "#7E4AC2",
+   "#C4A0F7",
+   "#EAD9FF",
+   "#E45EFF",
+   "#B02ED1",
+   "#F7F9FF",
+   "#5EFFD2",
+   "#5C3A8A"
+  ],
+  "glow": "#B02ED1",
+  "move": "Velvet Swoop",
+  "champ": null
+ },
+ {
+  "id": "early_cinnamon_cat",
+  "name": "Cinnamon Cat",
+  "rarity": "rare",
+  "band": "early",
+  "colors": [
+   "#F79B6A",
+   "#D1703A",
+   "#FFB98F",
+   "#FFE3D1",
+   "#FFC45E",
+   "#F08A1B",
+   "#F7F9FF",
+   "#5EC8E8",
+   "#8A5A3A"
+  ],
+  "glow": "#F08A1B",
+  "move": "Cinnamon Pounce",
+  "champ": null
+ }
+]

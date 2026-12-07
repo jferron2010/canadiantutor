@@ -1,0 +1,722 @@
+[
+ {
+  "id": "war_circuit",
+  "name": "War Circuit",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Siege Barrage",
+  "champ": null
+ },
+ {
+  "id": "magma_titan",
+  "name": "Magma Titan",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Eruption Slam",
+  "champ": null
+ },
+ {
+  "id": "storm_talon",
+  "name": "Storm Talon",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Tempest Dive",
+  "champ": null
+ },
+ {
+  "id": "venom_circuit",
+  "name": "Venom Circuit",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Toxic Overdrive",
+  "champ": null
+ },
+ {
+  "id": "iron_warden",
+  "name": "Iron Warden",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Aegis Slam",
+  "champ": null
+ },
+ {
+  "id": "phantom_circuit",
+  "name": "Phantom Circuit",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF4FA3",
+   "#B81E66",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E66",
+  "move": "Phantom Slash",
+  "champ": null
+ },
+ {
+  "id": "glacier_titan",
+  "name": "Glacier Titan",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#8A93AD",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Glacier Fall",
+  "champ": null
+ },
+ {
+  "id": "solar_mantis",
+  "name": "Solar Mantis",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FFD23D",
+   "#B8860B",
+   "#EDF1FA",
+   "#FF8A2A",
+   "#1A1F2E"
+  ],
+  "glow": "#B8860B",
+  "move": "Solar Blades",
+  "champ": null
+ },
+ {
+  "id": "eclipse_wolf",
+  "name": "Eclipse Wolf",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#C07BFF",
+   "#6E3BB8",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#6E3BB8",
+  "move": "Eclipse Howl",
+  "champ": null
+ },
+ {
+  "id": "core_quasar_moth",
+  "name": "Quasar Moth",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2E2A45",
+   "#4E4770",
+   "#7E76A6",
+   "#C9C3E4",
+   "#C07BFF",
+   "#6E3BB8",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#6E3BB8",
+  "move": "Rift Pounce",
+  "champ": null
+ },
+ {
+  "id": "core_compass_kraken",
+  "name": "Compass Kraken",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2E2A45",
+   "#4E4770",
+   "#7E76A6",
+   "#C9C3E4",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Storm Charge",
+  "champ": null
+ },
+ {
+  "id": "core_monsoon_crane",
+  "name": "Monsoon Crane",
+  "rarity": "epic",
+  "band": "core",
+  "colors": [
+   "#2E2A45",
+   "#4E4770",
+   "#7E76A6",
+   "#C9C3E4",
+   "#FF4A3D",
+   "#B81E14",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E14",
+  "move": "Prism Barrage",
+  "champ": null
+ },
+ {
+  "id": "early_guardian_stag",
+  "name": "Guardian Stag",
+  "rarity": "epic",
+  "band": "early",
+  "colors": [
+   "#7AC25E",
+   "#54963A",
+   "#A6DE8F",
+   "#E4F7D6",
+   "#D2FF5E",
+   "#8AC21B",
+   "#F7F9FF",
+   "#FFE45E",
+   "#4C7A2F"
+  ],
+  "glow": "#8AC21B",
+  "move": "Guardian Charge",
+  "champ": null
+ },
+ {
+  "id": "early_crystal_unicorn",
+  "name": "Crystal Unicorn",
+  "rarity": "epic",
+  "band": "early",
+  "colors": [
+   "#5EA8E8",
+   "#3A78C2",
+   "#93C8F7",
+   "#D6EBFF",
+   "#5EE8FF",
+   "#1B9BC2",
+   "#F7F9FF",
+   "#FFD23D",
+   "#2F5C8A"
+  ],
+  "glow": "#1B9BC2",
+  "move": "Crystal Gallop",
+  "champ": null
+ },
+ {
+  "id": "early_storm_hare",
+  "name": "Storm Hare",
+  "rarity": "epic",
+  "band": "early",
+  "colors": [
+   "#4A7AC2",
+   "#2E5496",
+   "#7AA6DE",
+   "#D6E6F7",
+   "#5ED2FF",
+   "#1B8AC2",
+   "#F7F9FF",
+   "#FFE45E",
+   "#2F4C7A"
+  ],
+  "glow": "#1B8AC2",
+  "move": "Storm Thump",
+  "champ": null
+ },
+ {
+  "id": "early_sapphire_swan",
+  "name": "Sapphire Swan",
+  "rarity": "epic",
+  "band": "early",
+  "colors": [
+   "#4A7AC2",
+   "#2E5496",
+   "#7AA6DE",
+   "#D6E6F7",
+   "#5ED2FF",
+   "#1B8AC2",
+   "#F7F9FF",
+   "#FFE45E",
+   "#2F4C7A"
+  ],
+  "glow": "#1B8AC2",
+  "move": "Sapphire Glide",
+  "champ": null
+ },
+ {
+  "id": "early_rose_dragon",
+  "name": "Rose Dragon",
+  "rarity": "epic",
+  "band": "early",
+  "colors": [
+   "#E86A92",
+   "#C24A74",
+   "#F79BBB",
+   "#FFD3E2",
+   "#FF5E8A",
+   "#D12E66",
+   "#F7F9FF",
+   "#FFD23D",
+   "#8A3A5C"
+  ],
+  "glow": "#D12E66",
+  "move": "Rose Breath",
+  "champ": null
+ },
+ {
+  "id": "early_golden_goose",
+  "name": "Golden Goose",
+  "rarity": "epic",
+  "band": "early",
+  "colors": [
+   "#E8A63A",
+   "#C27E1B",
+   "#F7C873",
+   "#FFEFC9",
+   "#FFE45E",
+   "#F08A00",
+   "#F7F9FF",
+   "#E85E7A",
+   "#8A6224"
+  ],
+  "glow": "#F08A00",
+  "move": "Golden Honk",
+  "champ": null
+ },
+ {
+  "id": "jn_obsidian_wyvern",
+  "name": "Obsidian Wyvern",
+  "rarity": "epic",
+  "band": "junior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Core Burst",
+  "champ": null
+ },
+ {
+  "id": "jn_tempest_chimera",
+  "name": "Tempest Chimera",
+  "rarity": "epic",
+  "band": "junior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#FF4A3D",
+   "#B81E14",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E14",
+  "move": "Rift Pounce",
+  "champ": null
+ },
+ {
+  "id": "jn_rift_stalker",
+  "name": "Rift Stalker",
+  "rarity": "epic",
+  "band": "junior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#3DF2FF",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Storm Charge",
+  "champ": null
+ },
+ {
+  "id": "jn_magma_hydra",
+  "name": "Magma Hydra",
+  "rarity": "epic",
+  "band": "junior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#FF4FA3",
+   "#B81E66",
+   "#EDF1FA",
+   "#3DF2FF",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E66",
+  "move": "Prism Barrage",
+  "champ": null
+ },
+ {
+  "id": "jn_cyber_kraken",
+  "name": "Cyber Kraken",
+  "rarity": "epic",
+  "band": "junior",
+  "colors": [
+   "#33272E",
+   "#5A4350",
+   "#8A6B7A",
+   "#D8C3CC",
+   "#FFD23D",
+   "#B8860B",
+   "#EDF1FA",
+   "#FF8A2A",
+   "#1A1F2E"
+  ],
+  "glow": "#B8860B",
+  "move": "Grave Slam",
+  "champ": null
+ },
+ {
+  "id": "jn_nightmare_roc",
+  "name": "Nightmare Roc",
+  "rarity": "epic",
+  "band": "junior",
+  "colors": [
+   "#22332B",
+   "#3F5A48",
+   "#6B8A76",
+   "#C3D8C9",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Void Rend",
+  "champ": null
+ },
+ {
+  "id": "middle_siege_rhino",
+  "name": "Siege Rhino",
+  "rarity": "epic",
+  "band": "middle",
+  "colors": [
+   "#7A8699",
+   "#556274",
+   "#A8B4C4",
+   "#E2E9F2",
+   "#5EE8FF",
+   "#1B9BC2",
+   "#F7F9FF",
+   "#FF8A2A",
+   "#39445A"
+  ],
+  "glow": "#1B9BC2",
+  "move": "Siege Charge",
+  "champ": null
+ },
+ {
+  "id": "middle_vortex_shark",
+  "name": "Vortex Shark",
+  "rarity": "epic",
+  "band": "middle",
+  "colors": [
+   "#4A6A96",
+   "#324A70",
+   "#7492C2",
+   "#DCE8F7",
+   "#5ED2FF",
+   "#1B8AC2",
+   "#F7F9FF",
+   "#FFE45E",
+   "#2F4566"
+  ],
+  "glow": "#1B8AC2",
+  "move": "Vortex Bite",
+  "champ": null
+ },
+ {
+  "id": "middle_eclipse_jaguar",
+  "name": "Eclipse Jaguar",
+  "rarity": "epic",
+  "band": "middle",
+  "colors": [
+   "#6A4A96",
+   "#4A3270",
+   "#9273C2",
+   "#E6DCF7",
+   "#C45EFF",
+   "#8A2ED1",
+   "#F7F9FF",
+   "#5EFFD2",
+   "#3D2A5C"
+  ],
+  "glow": "#8A2ED1",
+  "move": "Eclipse Strike",
+  "champ": null
+ },
+ {
+  "id": "middle_titan_moose",
+  "name": "Titan Moose",
+  "rarity": "epic",
+  "band": "middle",
+  "colors": [
+   "#5E8A4A",
+   "#426332",
+   "#8AB873",
+   "#E2F2D6",
+   "#B6FF5E",
+   "#6BC21B",
+   "#F7F9FF",
+   "#FFD23D",
+   "#3A5C2F"
+  ],
+  "glow": "#6BC21B",
+  "move": "Titan Sweep",
+  "champ": null
+ },
+ {
+  "id": "middle_cyclone_hawk",
+  "name": "Cyclone Hawk",
+  "rarity": "epic",
+  "band": "middle",
+  "colors": [
+   "#5E6E82",
+   "#42506B",
+   "#8A9DB5",
+   "#E0E8F2",
+   "#8AF2FF",
+   "#2EB8D1",
+   "#F7F9FF",
+   "#FFB35E",
+   "#33405A"
+  ],
+  "glow": "#2EB8D1",
+  "move": "Cyclone Spiral",
+  "champ": null
+ },
+ {
+  "id": "middle_magma_mastodon",
+  "name": "Magma Mastodon",
+  "rarity": "epic",
+  "band": "middle",
+  "colors": [
+   "#B84A32",
+   "#8A3524",
+   "#DE7358",
+   "#F7DCD2",
+   "#FFA53A",
+   "#F06A1B",
+   "#F7F9FF",
+   "#5EE8FF",
+   "#66352A"
+  ],
+  "glow": "#F06A1B",
+  "move": "Magma Stomp",
+  "champ": null
+ },
+ {
+  "id": "sen_solar_seraph",
+  "name": "Solar Seraph",
+  "rarity": "epic",
+  "band": "senior",
+  "colors": [
+   "#2E2A45",
+   "#4E4770",
+   "#7E76A6",
+   "#C9C3E4",
+   "#A6FF3D",
+   "#5C9B1E",
+   "#EDF1FA",
+   "#3DF2FF",
+   "#1A1F2E"
+  ],
+  "glow": "#5C9B1E",
+  "move": "Grave Slam",
+  "champ": null
+ },
+ {
+  "id": "sen_lunar_archon",
+  "name": "Lunar Archon",
+  "rarity": "epic",
+  "band": "senior",
+  "colors": [
+   "#2E2A45",
+   "#4E4770",
+   "#7E76A6",
+   "#C9C3E4",
+   "#FF4FA3",
+   "#B81E66",
+   "#EDF1FA",
+   "#3DF2FF",
+   "#1A1F2E"
+  ],
+  "glow": "#B81E66",
+  "move": "Void Rend",
+  "champ": null
+ },
+ {
+  "id": "sen_crystal_titan",
+  "name": "Crystal Titan",
+  "rarity": "epic",
+  "band": "senior",
+  "colors": [
+   "#2E2A45",
+   "#4E4770",
+   "#7E76A6",
+   "#C9C3E4",
+   "#FFD23D",
+   "#B8860B",
+   "#EDF1FA",
+   "#FF8A2A",
+   "#1A1F2E"
+  ],
+  "glow": "#B8860B",
+  "move": "Blaze Rush",
+  "champ": null
+ },
+ {
+  "id": "sen_void_librarian",
+  "name": "Void Librarian",
+  "rarity": "epic",
+  "band": "senior",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#3DF2FF",
+   "#17879B",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#17879B",
+  "move": "Tidal Crash",
+  "champ": null
+ },
+ {
+  "id": "sen_starforge_golem",
+  "name": "Starforge Golem",
+  "rarity": "epic",
+  "band": "senior",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#C07BFF",
+   "#6E3BB8",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#6E3BB8",
+  "move": "Starfall Strike",
+  "champ": null
+ },
+ {
+  "id": "sen_infinite_sphinx",
+  "name": "Infinite Sphinx",
+  "rarity": "epic",
+  "band": "senior",
+  "colors": [
+   "#2B3247",
+   "#4A5578",
+   "#7E8AAD",
+   "#C3CCDF",
+   "#FF8A2A",
+   "#B34E0E",
+   "#EDF1FA",
+   "#FFD23D",
+   "#1A1F2E"
+  ],
+  "glow": "#B34E0E",
+  "move": "Thorn Volley",
+  "champ": null
+ }
+]

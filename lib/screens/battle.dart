@@ -391,6 +391,7 @@ class _BattleScreenState extends State<BattleScreen>
       fixed != null && fixed.isNotEmpty
           ? fixed
           : battlePoolFor(widget.progress),
+      textOf: (e) => e.question,
     );
     _versusController = AnimationController(
       vsync: this,

@@ -8,17 +8,29 @@ import '../animation/builders.dart';
 import '../models.dart';
 import 'alberta.dart';
 import 'drills5.dart';
+import 'grade5_more.dart';
 import 'drills6.dart';
+import 'grade6_more.dart';
 import 'drills7.dart';
+import 'grade7_more.dart';
 import 'grade1.dart';
+import 'grade1_more.dart';
 import 'grade10.dart';
+import 'grade10_more.dart';
 import 'grade11.dart';
+import 'grade11_more.dart';
 import 'grade12.dart';
+import 'grade12_more.dart';
 import 'grade2.dart';
+import 'grade2_more.dart';
 import 'grade3.dart';
+import 'grade3_more.dart';
 import 'grade4.dart';
+import 'grade4_more.dart';
 import 'grade8.dart';
+import 'grade8_more.dart';
 import 'grade9.dart';
+import 'grade9_more.dart';
 import 'grade_fills.dart';
 import 'lessons.dart';
 import 'scenarios.dart';
@@ -30,25 +42,37 @@ import 'word_problems.dart';
 /// and sprite logic, exactly as before the province packs.
 List<MathExercise> get allExercises => [
       ...grade1Drills,
+      ...grade1MoreDrills,
       ...grade1WordProblems,
       ...grade2Drills,
+      ...grade2MoreDrills,
       ...grade2WordProblems,
       ...grade3Drills,
+      ...grade3MoreDrills,
       ...grade3WordProblems,
       ...grade4Drills,
+      ...grade4MoreDrills,
       ...grade4WordProblems,
       ...grade5Drills,
+      ...grade5MoreDrills,
       ...grade6Drills,
+      ...grade6MoreDrills,
       ...grade7Drills,
+      ...grade7MoreDrills,
       ...grade8Drills,
+      ...grade8MoreDrills,
       ...grade8WordProblems,
       ...grade9Drills,
+      ...grade9MoreDrills,
       ...grade9WordProblems,
       ...grade10Drills,
+      ...grade10MoreDrills,
       ...grade10WordProblems,
       ...grade11Drills,
+      ...grade11MoreDrills,
       ...grade11WordProblems,
       ...grade12Drills,
+      ...grade12MoreDrills,
       ...grade12WordProblems,
       ...grade10FillDrills,
       ...grade11FillDrills,

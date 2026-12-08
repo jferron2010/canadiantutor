@@ -33,14 +33,11 @@ MathExercise _drill(String id) {
   throw StateError('no drill $id');
 }
 
-List<MathExercise> _topicDrills(
-  GradeLevel grade,
-  Strand strand,
-  String topic,
-) {
-  return exercisesFor(grade, strand)
-      .where((e) => e.isDrill && e.topic == topic)
-      .toList();
+List<MathExercise> _topicDrills(GradeLevel grade, Strand strand, String topic) {
+  return exercisesFor(
+    grade,
+    strand,
+  ).where((e) => e.isDrill && e.topic == topic).toList();
 }
 
 void main() {
@@ -70,10 +67,7 @@ void main() {
       // cross band reuse (the junior legendary Eclipse Wolf
       // shares its name with the core epic), so full catalog
       // name uniqueness is not asserted.
-      expect(
-        spriteCatalog.take(40).map((s) => s.name).toSet().length,
-        40,
-      );
+      expect(spriteCatalog.take(40).map((s) => s.name).toSet().length, 40);
     });
 
     test('every grid is 16 by 16 with valid palette indices', () {
@@ -135,10 +129,7 @@ void main() {
         expect(s.moveDescription.trim(), isNotEmpty, reason: s.id);
       }
       // Move names stay unique across the original 40.
-      expect(
-        spriteCatalog.take(40).map((s) => s.moveName).toSet().length,
-        40,
-      );
+      expect(spriteCatalog.take(40).map((s) => s.moveName).toSet().length, 40);
     });
 
     test('average power ascends with rarity', () {
@@ -381,10 +372,7 @@ void main() {
         earnedAccomplishmentIds(stats(practiceDays: 30)),
         contains('days30'),
       );
-      expect(
-        earnedAccomplishmentIds(stats(bestRun: 15)),
-        contains('run15'),
-      );
+      expect(earnedAccomplishmentIds(stats(bestRun: 15)), contains('run15'));
       expect(
         earnedAccomplishmentIds(stats(battleWins: 2)),
         isNot(contains('bossWin3')),
@@ -461,9 +449,9 @@ void main() {
         Strand.number,
         'Multiplication facts',
       );
-      expect(drills.length, 12);
+      expect(drills.length, 22);
       final almost = compute(
-        correctIds: drills.take(11).map((e) => e.id).toSet(),
+        correctIds: drills.take(21).map((e) => e.id).toSet(),
       );
       expect(almost.masteredTopics, 0);
       final full = compute(correctIds: drills.map((e) => e.id).toSet());
@@ -483,19 +471,20 @@ void main() {
     });
 
     test('strand and grade mastery need every topic', () {
-      final grade5Number = exercisesFor(GradeLevel.five, Strand.number)
-          .where((e) => e.isDrill)
-          .map((e) => e.id)
-          .toSet();
+      final grade5Number = exercisesFor(
+        GradeLevel.five,
+        Strand.number,
+      ).where((e) => e.isDrill).map((e) => e.id).toSet();
       final strandDone = compute(correctIds: grade5Number);
       expect(strandDone.masteredStrand, isTrue);
       expect(strandDone.masteredGrade, isFalse);
 
       final grade5All = <String>{
         for (final strand in Strand.values)
-          ...exercisesFor(GradeLevel.five, strand)
-              .where((e) => e.isDrill)
-              .map((e) => e.id),
+          ...exercisesFor(
+            GradeLevel.five,
+            strand,
+          ).where((e) => e.isDrill).map((e) => e.id),
       };
       final gradeDone = compute(correctIds: grade5All);
       expect(gradeDone.masteredGrade, isTrue);
@@ -665,16 +654,17 @@ void main() {
 
     test('distinct practice days count total days ever', () async {
       var now = DateTime(2026, 12, 3, 10);
-      final service = await _service(
-        {'hasProfile': true, 'name': 'Cobus', 'grade': 5},
-        clock: () => now,
-      );
+      final service = await _service({
+        'hasProfile': true,
+        'name': 'Cobus',
+        'grade': 5,
+      }, clock: () => now);
       final drill = _drill('g5add1');
       Future<void> answer() => service.recordOutcome(
-            exercise: drill,
-            correct: true,
-            comeback: false,
-          );
+        exercise: drill,
+        correct: true,
+        comeback: false,
+      );
 
       await answer();
       await answer();
@@ -739,7 +729,10 @@ void main() {
         'Multiplication facts',
       );
       expect(firstVideo.map((s) => s.id), contains('ember_viper'));
-      await service.recordVideoOpened(GradeLevel.five, 'Adding 4 digit numbers');
+      await service.recordVideoOpened(
+        GradeLevel.five,
+        'Adding 4 digit numbers',
+      );
       final third = await service.recordVideoOpened(
         GradeLevel.six,
         'Long division',
@@ -814,8 +807,7 @@ void main() {
       expect(granted.map((s) => s.id), contains('volt_hare'));
     });
 
-    test('a v1.10.0 save keeps unlocks and new sprites start locked',
-        () async {
+    test('a v1.10.0 save keeps unlocks and new sprites start locked', () async {
       final service = await _service({
         'hasProfile': true,
         'name': 'Cobus',

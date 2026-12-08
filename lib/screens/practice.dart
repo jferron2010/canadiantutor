@@ -351,7 +351,12 @@ class _DrillScreenState extends State<DrillScreen> with _RunBehaviour {
       _results = List.of(resume.results);
       if (resume.index >= _run.length) _showSummary = true;
     } else {
-      _run = buildRun(_pool, length: _runLength);
+      _run = buildRun(
+        _pool,
+        length: _runLength,
+        textOf: (e) => e.question,
+        shapeOf: (e) => questionSkeleton(e.question),
+      );
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_showSummary) {
@@ -451,7 +456,12 @@ class _DrillScreenState extends State<DrillScreen> with _RunBehaviour {
 
   void _practiseAgain() {
     setState(() {
-      _run = buildRun(_pool, length: _runLength);
+      _run = buildRun(
+        _pool,
+        length: _runLength,
+        textOf: (e) => e.question,
+        shapeOf: (e) => questionSkeleton(e.question),
+      );
       _index = 0;
       _results = [];
       _resolved = false;
@@ -1106,7 +1116,11 @@ class _WordProblemScreenState extends State<WordProblemScreen>
         final at = _topics.indexOf(start);
         if (at >= 0) _topicIndex = at;
       }
-      _run = buildRun(_topicPool(_topic));
+      _run = buildRun(
+        _topicPool(_topic),
+        textOf: (e) => e.question,
+        shapeOf: (e) => questionSkeleton(e.question),
+      );
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_showSummary) {
@@ -1187,7 +1201,11 @@ class _WordProblemScreenState extends State<WordProblemScreen>
   void _startRun(int topicIndex) {
     setState(() {
       _topicIndex = topicIndex;
-      _run = buildRun(_topicPool(_topic));
+      _run = buildRun(
+        _topicPool(_topic),
+        textOf: (e) => e.question,
+        shapeOf: (e) => questionSkeleton(e.question),
+      );
       _index = 0;
       _results = [];
       _resolved = false;

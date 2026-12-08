@@ -29,7 +29,9 @@ Future<void> _pumpHome(WidgetTester tester) async {
     'name': 'Cobus',
     'grade': 5,
   });
-  await tester.pumpWidget(MathTutorApp(initialProgress: progress, initialId: 'test'));
+  await tester.pumpWidget(
+    MathTutorApp(initialProgress: progress, initialId: 'test'),
+  );
   await _pumpFrames(tester);
 }
 
@@ -54,19 +56,18 @@ Future<void> _tapTile(WidgetTester tester, String title) async {
 /// The exercise on screen, found by matching its question
 /// text against the pool. Runs shuffle, so tests read the
 /// question instead of assuming an order.
-MathExercise _currentExercise(
-  WidgetTester tester,
-  List<MathExercise> pool,
-) {
-  final texts =
-      tester.widgetList<Text>(find.byType(Text)).map((t) => t.data ?? '').toSet();
+MathExercise _currentExercise(WidgetTester tester, List<MathExercise> pool) {
+  final texts = tester
+      .widgetList<Text>(find.byType(Text))
+      .map((t) => t.data ?? '')
+      .toSet();
   return pool.firstWhere((e) => texts.contains(e.question));
 }
 
-List<MathExercise> _numberDrills() =>
-    exercisesFor(GradeLevel.five, Strand.number)
-        .where((e) => e.isDrill)
-        .toList();
+List<MathExercise> _numberDrills() => exercisesFor(
+  GradeLevel.five,
+  Strand.number,
+).where((e) => e.isDrill).toList();
 
 List<MathExercise> _topicDrills(String topic) =>
     _numberDrills().where((e) => e.topic == topic).toList();
@@ -112,8 +113,7 @@ Future<MathExercise> _answerWrongly(
 ) async {
   final exercise = _currentExercise(tester, pool);
   if (answerModeFor(exercise) == AnswerMode.multipleChoice) {
-    final wrong =
-        exercise.options.firstWhere((o) => o != exercise.answer);
+    final wrong = exercise.options.firstWhere((o) => o != exercise.answer);
     await _tapVisible(tester, find.widgetWithText(FilledButton, wrong));
   } else {
     await tester.enterText(
@@ -158,7 +158,9 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final progress = await _serviceWith({});
-    await tester.pumpWidget(MathTutorApp(initialProgress: progress, initialId: 'test'));
+    await tester.pumpWidget(
+      MathTutorApp(initialProgress: progress, initialId: 'test'),
+    );
     await _pumpFrames(tester);
 
     expect(find.text('Who is learning?'), findsOneWidget);
@@ -173,7 +175,9 @@ void main() {
     expect(find.text('Grade 5'), findsOneWidget);
   });
 
-  testWidgets('home shows all five strand tiles and word problems', (tester) async {
+  testWidgets('home shows all five strand tiles and word problems', (
+    tester,
+  ) async {
     await _pumpHome(tester);
     const tiles = {
       'Number': 'Question 1 of',
@@ -201,7 +205,9 @@ void main() {
     }
   });
 
-  testWidgets('topic picker opens the lesson first, then drills', (tester) async {
+  testWidgets('topic picker opens the lesson first, then drills', (
+    tester,
+  ) async {
     await _pumpHome(tester);
     await _tapTile(tester, 'Number');
 
@@ -250,8 +256,9 @@ void main() {
     expect(find.text('Worked example'), findsOneWidget);
   });
 
-  testWidgets('lesson shows two players with independent controls',
-      (tester) async {
+  testWidgets('lesson shows two players with independent controls', (
+    tester,
+  ) async {
     await _pumpHome(tester);
     await _tapTile(tester, 'Number');
     await _tapTile(tester, 'Multiplication facts');
@@ -268,7 +275,9 @@ void main() {
     expect(find.text('Step 2 of 8'), findsOneWidget);
   });
 
-  testWidgets('drill screen has a scratchpad with Undo and Clear', (tester) async {
+  testWidgets('drill screen has a scratchpad with Undo and Clear', (
+    tester,
+  ) async {
     await _pumpHome(tester);
     await _tapTile(tester, 'Number');
     await _tapTile(tester, 'All topics');
@@ -278,11 +287,15 @@ void main() {
     expect(find.text('Clear'), findsOneWidget);
     // Nothing drawn yet, so Undo and Clear are disabled.
     expect(
-      tester.widget<TextButton>(find.widgetWithText(TextButton, 'Undo')).onPressed,
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Undo'))
+          .onPressed,
       isNull,
     );
     expect(
-      tester.widget<TextButton>(find.widgetWithText(TextButton, 'Clear')).onPressed,
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Clear'))
+          .onPressed,
       isNull,
     );
 
@@ -291,11 +304,15 @@ void main() {
     await tester.drag(pad, const Offset(60, 10));
     await tester.pump();
     expect(
-      tester.widget<TextButton>(find.widgetWithText(TextButton, 'Undo')).onPressed,
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Undo'))
+          .onPressed,
       isNotNull,
     );
     expect(
-      tester.widget<TextButton>(find.widgetWithText(TextButton, 'Clear')).onPressed,
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Clear'))
+          .onPressed,
       isNotNull,
     );
 
@@ -303,12 +320,16 @@ void main() {
     await tester.tap(find.text('Undo'));
     await tester.pump();
     expect(
-      tester.widget<TextButton>(find.widgetWithText(TextButton, 'Undo')).onPressed,
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Undo'))
+          .onPressed,
       isNull,
     );
   });
 
-  testWidgets('scratchpad clears when moving to the next question', (tester) async {
+  testWidgets('scratchpad clears when moving to the next question', (
+    tester,
+  ) async {
     await _pumpHome(tester);
     await _tapTile(tester, 'Number');
     await _tapTile(tester, 'All topics');
@@ -317,7 +338,9 @@ void main() {
     await tester.drag(pad, const Offset(60, 10));
     await tester.pump();
     expect(
-      tester.widget<TextButton>(find.widgetWithText(TextButton, 'Undo')).onPressed,
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Undo'))
+          .onPressed,
       isNotNull,
     );
 
@@ -327,7 +350,9 @@ void main() {
     await _dismissSprites(tester);
     expect(find.text('Show your work here'), findsOneWidget);
     expect(
-      tester.widget<TextButton>(find.widgetWithText(TextButton, 'Undo')).onPressed,
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Undo'))
+          .onPressed,
       isNull,
     );
   });
@@ -341,7 +366,9 @@ void main() {
     expect(find.text('Clear'), findsOneWidget);
   });
 
-  testWidgets('drill accepts the right typed answer and shows the working', (tester) async {
+  testWidgets('drill accepts the right typed answer and shows the working', (
+    tester,
+  ) async {
     await _pumpHome(tester);
     await _tapTile(tester, 'Number');
     await _tapTile(tester, 'All topics');
@@ -358,11 +385,15 @@ void main() {
     expect(find.textContaining('Question 2 of 10'), findsOneWidget);
   });
 
-  testWidgets('typed drill gives one retry, then shows the working', (tester) async {
+  testWidgets('typed drill gives one retry, then shows the working', (
+    tester,
+  ) async {
     await _pumpHome(tester);
     await _openTopicRun(tester, 'Multiplication facts');
-    final exercise =
-        _currentExercise(tester, _topicDrills('Multiplication facts'));
+    final exercise = _currentExercise(
+      tester,
+      _topicDrills('Multiplication facts'),
+    );
 
     // Wrong first try: a retry prompt, no working yet, and the
     // answer field clears while the scratchpad keeps its work.
@@ -382,7 +413,10 @@ void main() {
 
     // Wrong second try: the worked solution shows.
     await _answerWrongly(tester, _topicDrills('Multiplication facts'));
-    expect(find.textContaining('Not quite. Here is the working.'), findsOneWidget);
+    expect(
+      find.textContaining('Not quite. Here is the working.'),
+      findsOneWidget,
+    );
     expect(find.textContaining(exercise.steps.last), findsOneWidget);
     expect(find.text('Next question'), findsOneWidget);
   });
@@ -399,8 +433,10 @@ void main() {
   testWidgets('empty typed answer prompts without using a try', (tester) async {
     await _pumpHome(tester);
     await _openTopicRun(tester, 'Multiplication facts');
-    final exercise =
-        _currentExercise(tester, _topicDrills('Multiplication facts'));
+    final exercise = _currentExercise(
+      tester,
+      _topicDrills('Multiplication facts'),
+    );
 
     await _tapVisible(tester, find.text('Check'));
     expect(find.text('Type your answer first.'), findsOneWidget);
@@ -447,7 +483,9 @@ void main() {
     expect(find.textContaining('Maya has 322 stickers left.'), findsOneWidget);
   });
 
-  testWidgets('word problem gives one retry, then shows the answer', (tester) async {
+  testWidgets('word problem gives one retry, then shows the answer', (
+    tester,
+  ) async {
     await _pumpHome(tester);
     await _tapTile(tester, 'Word Problems');
 
@@ -467,8 +505,9 @@ void main() {
     expect(find.textContaining('The answer is 322.'), findsOneWidget);
   });
 
-  testWidgets('long division shows the r key and accepts remainder answers',
-      (tester) async {
+  testWidgets('long division shows the r key and accepts remainder answers', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -499,35 +538,53 @@ void main() {
       if (find.text('Run complete').evaluate().isNotEmpty) {
         await _tapVisible(tester, find.text('Practise again'));
       }
-      final question = tester
+      final texts = tester
           .widgetList<Text>(find.byType(Text))
           .map((t) => t.data ?? '')
-          .firstWhere((t) => t.startsWith('What is '));
-      final match = RegExp(r'What is (\d+) ÷ (\d+)\?').firstMatch(question)!;
-      final a = int.parse(match.group(1)!);
-      final b = int.parse(match.group(2)!);
-      final q = a ~/ b;
-      final r = a % b;
-      if (r > 0) {
-        sawRemainder = true;
-        // Type the quotient, tap the r key, then the remainder.
-        await tester.enterText(find.byKey(const Key('answerField')), '$q');
+          .toList();
+      final pool = allExercises
+          .where((e) => e.grade == GradeLevel.six && e.topic == 'Long division')
+          .toList();
+      final question = texts.firstWhere(
+        (t) => pool.any((e) => e.question == t),
+        orElse: () => '',
+      );
+      final match = RegExp(r'What is (\d+) ÷ (\d+)\?').firstMatch(question);
+      if (match == null) {
+        // Story, missing number, and error spotting forms joined
+        // the pool in the depth fix: answer from the content and
+        // keep looking for a direct form with a remainder.
+        final ex = pool.firstWhere((e) => e.question == question);
+        await tester.enterText(
+          find.byKey(const Key('answerField')),
+          ex.answer.replaceAll(' remainder ', ' r '),
+        );
         await tester.pump();
-        await tester.tap(find.widgetWithText(OutlinedButton, 'r'));
-        await tester.pump();
-        final controller = tester
-            .widget<TextField>(find.byKey(const Key('answerField')))
-            .controller!;
-        controller.text = '${controller.text}$r';
-        await tester.pump();
-        expect(controller.text, '$q r $r');
       } else {
-        await tester.enterText(find.byKey(const Key('answerField')), '$q');
-        await tester.pump();
+        final a = int.parse(match.group(1)!);
+        final b = int.parse(match.group(2)!);
+        final q = a ~/ b;
+        final r = a % b;
+        if (r > 0) {
+          sawRemainder = true;
+          // Type the quotient, tap the r key, then the remainder.
+          await tester.enterText(find.byKey(const Key('answerField')), '$q');
+          await tester.pump();
+          await tester.tap(find.widgetWithText(OutlinedButton, 'r'));
+          await tester.pump();
+          final controller = tester
+              .widget<TextField>(find.byKey(const Key('answerField')))
+              .controller!;
+          controller.text = '${controller.text}$r';
+          await tester.pump();
+          expect(controller.text, '$q r $r');
+        } else {
+          await tester.enterText(find.byKey(const Key('answerField')), '$q');
+          await tester.pump();
+        }
       }
       await _tapVisible(tester, find.text('Check'));
-      expect(find.textContaining('Correct!'), findsOneWidget,
-          reason: question);
+      expect(find.textContaining('Correct!'), findsOneWidget, reason: question);
       if (!sawRemainder) {
         if (find.text('Next question').evaluate().isNotEmpty) {
           await _tapVisible(tester, find.text('Next question'));
@@ -540,8 +597,9 @@ void main() {
     expect(sawRemainder, isTrue);
   });
 
-  testWidgets('progress counts a question correct only before the reveal',
-      (tester) async {
+  testWidgets('progress counts a question correct only before the reveal', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);

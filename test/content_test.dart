@@ -68,11 +68,15 @@ void main() {
       }
     });
 
-    test('ported grades keep their exact v1.6.0 drill counts', () {
+    // Counts updated for the pool depth fix: the ported grades
+    // were deepened to at least 20 unique drills per topic, so
+    // the v1.6.0 totals no longer apply. These are the verified
+    // totals after that fix.
+    test('ported grades keep their exact drill counts', () {
       const drillCounts = {
-        GradeLevel.five: 324,
-        GradeLevel.six: 352,
-        GradeLevel.seven: 336,
+        GradeLevel.five: 797,
+        GradeLevel.six: 985,
+        GradeLevel.seven: 887,
       };
       for (final entry in drillCounts.entries) {
         expect(
@@ -200,7 +204,7 @@ void main() {
     });
 
     test('total exercise count', () {
-      expect(allExercises.length, 2930);
+      expect(allExercises.length, 6933);
     });
   });
 
@@ -258,8 +262,15 @@ void main() {
     }
 
     test('multiplying 3 digit numbers recomputes and stays in range', () {
-      final drills = drillsOf(GradeLevel.six, 'Multiplying 3 digit numbers');
-      expect(drills.length, 12);
+      final allDrills = drillsOf(GradeLevel.six, 'Multiplying 3 digit numbers');
+      expect(allDrills.length, 24);
+      // The pool depth fix added story, missing factor, and error
+      // spotting forms; the recompute checks below cover the
+      // original direct form only.
+      final drills = allDrills
+          .where((e) => RegExp(r'^What is \d+ × \d+\?$').hasMatch(e.question))
+          .toList();
+      expect(drills.length, 15);
       var threeByTwo = 0;
       var threeByThree = 0;
       for (final e in drills) {
@@ -276,13 +287,20 @@ void main() {
         expect(e.options.where((o) => o == e.answer).length, 1, reason: e.id);
         expect(e.steps.length, greaterThanOrEqualTo(3), reason: e.id);
       }
-      expect(threeByTwo, 6);
-      expect(threeByThree, 6);
+      expect(threeByTwo, greaterThanOrEqualTo(6));
+      expect(threeByThree, greaterThanOrEqualTo(6));
     });
 
     test('multiplying 4 digit numbers recomputes and stays in range', () {
-      final drills = drillsOf(GradeLevel.seven, 'Multiplying 4 digit numbers');
-      expect(drills.length, 12);
+      final allDrills = drillsOf(GradeLevel.seven, 'Multiplying 4 digit numbers');
+      expect(allDrills.length, 24);
+      // The pool depth fix added story, missing factor, and error
+      // spotting forms; the recompute checks below cover the
+      // original direct form only.
+      final drills = allDrills
+          .where((e) => RegExp(r'^What is \d+ × \d+\?$').hasMatch(e.question))
+          .toList();
+      expect(drills.length, 16);
       var fourByTwo = 0;
       var fourByThree = 0;
       for (final e in drills) {
@@ -299,8 +317,8 @@ void main() {
         expect(e.options.where((o) => o == e.answer).length, 1, reason: e.id);
         expect(e.steps.length, greaterThanOrEqualTo(3), reason: e.id);
       }
-      expect(fourByTwo, 6);
-      expect(fourByThree, 6);
+      expect(fourByTwo, greaterThanOrEqualTo(6));
+      expect(fourByThree, greaterThanOrEqualTo(6));
       // Justin's example size is in the topic.
       expect(
         drills.any((e) => e.question == 'What is 3176 × 249?'),
@@ -309,8 +327,15 @@ void main() {
     });
 
     test('long division recomputes quotients and remainders', () {
-      final drills = drillsOf(GradeLevel.six, 'Long division');
-      expect(drills.length, 12);
+      final allDrills = drillsOf(GradeLevel.six, 'Long division');
+      expect(allDrills.length, 24);
+      // The pool depth fix added story, missing dividend, and
+      // error spotting forms; the recompute checks below cover
+      // the original direct form only.
+      final drills = allDrills
+          .where((e) => RegExp(r'^What is \d+ ÷ \d+\?$').hasMatch(e.question))
+          .toList();
+      expect(drills.length, 15);
       var exact = 0;
       var withRemainder = 0;
       var threeDigit = 0;
@@ -337,8 +362,8 @@ void main() {
         expect(e.options.where((o) => o == e.answer).length, 1, reason: e.id);
         expect(e.steps.length, greaterThanOrEqualTo(4), reason: e.id);
       }
-      expect(threeDigit, 6);
-      expect(fourDigit, 6);
+      expect(threeDigit, greaterThanOrEqualTo(6));
+      expect(fourDigit, greaterThanOrEqualTo(6));
       expect(exact, greaterThan(0));
       expect(withRemainder, greaterThan(0));
       // Justin's example size is in the topic.

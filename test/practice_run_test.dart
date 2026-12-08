@@ -33,17 +33,16 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
   await _pumpFrames(tester);
 }
 
-List<MathExercise> _multiplicationPool() =>
-    exercisesFor(GradeLevel.five, Strand.number)
-        .where((e) => e.topic == 'Multiplication facts')
-        .toList();
+List<MathExercise> _multiplicationPool() => exercisesFor(
+  GradeLevel.five,
+  Strand.number,
+).where((e) => e.topic == 'Multiplication facts').toList();
 
-MathExercise _currentExercise(
-  WidgetTester tester,
-  List<MathExercise> pool,
-) {
-  final texts =
-      tester.widgetList<Text>(find.byType(Text)).map((t) => t.data ?? '').toSet();
+MathExercise _currentExercise(WidgetTester tester, List<MathExercise> pool) {
+  final texts = tester
+      .widgetList<Text>(find.byType(Text))
+      .map((t) => t.data ?? '')
+      .toSet();
   return pool.firstWhere((e) => texts.contains(e.question));
 }
 
@@ -91,9 +90,7 @@ Future<void> _dismissSprites(WidgetTester tester) async {
   await _pumpFrames(tester);
 }
 
-Future<ProgressService> _service(
-  Map<String, Object> values,
-) async {
+Future<ProgressService> _service(Map<String, Object> values) async {
   SharedPreferences.setMockInitialValues(values);
   final prefs = await SharedPreferences.getInstance();
   return ProgressService(prefs);
@@ -181,10 +178,102 @@ void main() {
         deck.advance();
       }
     });
+
+    test('skeletons blank out numbers, fractions, and names', () {
+      expect(
+        questionSkeleton('What is 486 × 37?'),
+        questionSkeleton('What is 92 × 5?'),
+      );
+      expect(
+        questionSkeleton('Liam has 3/4 of a pizza. How much is 1/2 of it?'),
+        questionSkeleton('Emma has 5/8 of a pizza. How much is 2/3 of it?'),
+      );
+      expect(
+        questionSkeleton('What is 486 × 37?'),
+        isNot(questionSkeleton('Which is greater, 486 or 37?')),
+      );
+      expect(
+        questionNameKey('Ana has 5 apples.'),
+        questionNameKey('Ben has 5 apples.'),
+      );
+      expect(
+        questionNameKey('Ana has 5 apples.'),
+        isNot(questionNameKey('Ana has 6 apples.')),
+      );
+    });
+
+    test('text aware runs never repeat a question text', () {
+      // A pool of 12 distinct texts, each present twice as
+      // separate pool entries, like two drills that happen to
+      // ask the same thing.
+      final pool = <String>[
+        for (var copy = 0; copy < 2; copy++)
+          for (var i = 0; i < 12; i++) 'q$i',
+      ];
+      for (var seed = 0; seed < 50; seed++) {
+        final run = buildRun(pool, random: Random(seed), textOf: (s) => s);
+        expect(run.length, 10);
+        expect(run.toSet().length, 10, reason: 'seed $seed');
+      }
+    });
+
+    test('text aware small pools cycle distinct texts first', () {
+      final run = buildRun(
+        ['a', 'a', 'b', 'c', 'd'],
+        random: Random(5),
+        textOf: (s) => s,
+      );
+      expect(run.length, 10);
+      expect(run.sublist(0, 4).toSet(), {'a', 'b', 'c', 'd'});
+      for (var i = 1; i < run.length; i++) {
+        expect(run[i], isNot(run[i - 1]));
+      }
+    });
+
+    test('shape aware runs avoid back to back templates', () {
+      // Two templates, five distinct questions each, so the
+      // run holds five of each and perfect alternation exists.
+      final pool = <String>[
+        for (var i = 0; i < 5; i++) 'What is ${i + 2} × ${i + 3}?',
+        for (var i = 0; i < 5; i++) 'Which is greater, ${i + 10} or ${i + 20}?',
+      ];
+      String shape(String q) => questionSkeleton(q);
+      for (var seed = 0; seed < 50; seed++) {
+        final run = buildRun(
+          pool,
+          random: Random(seed),
+          textOf: (s) => s,
+          shapeOf: shape,
+        );
+        expect(run.toSet().length, 10, reason: 'seed $seed');
+        for (var i = 1; i < run.length; i++) {
+          expect(
+            shape(run[i]),
+            isNot(shape(run[i - 1])),
+            reason: 'seed $seed at $i',
+          );
+        }
+      }
+    });
+
+    test('cycling deck dedupes by question text', () {
+      final deck = CyclingDeck(
+        ['a', 'a', 'b', 'c'],
+        random: Random(11),
+        textOf: (s) => s,
+      );
+      final drawn = <String>[];
+      for (var i = 0; i < 3; i++) {
+        drawn.add(deck.current);
+        deck.advance();
+      }
+      expect(drawn.toSet(), {'a', 'b', 'c'});
+    });
   });
 
-  testWidgets('drill run of 10 ends at the summary with a boss card',
-      (tester) async {
+  testWidgets('drill run of 10 ends at the summary with a boss card', (
+    tester,
+  ) async {
     _tallView(tester);
     final progress = await _service({
       'hasProfile': true,
@@ -291,8 +380,9 @@ void main() {
     expect(find.textContaining(topics[1]), findsWidgets);
   });
 
-  testWidgets('companion hint spends a point and breaks the streak',
-      (tester) async {
+  testWidgets('companion hint spends a point and breaks the streak', (
+    tester,
+  ) async {
     final progress = await _pumpDrill(
       tester,
       extra: {
@@ -324,8 +414,7 @@ void main() {
     expect(button.onPressed, isNull);
   });
 
-  testWidgets('companion extra attempt grants one more try',
-      (tester) async {
+  testWidgets('companion extra attempt grants one more try', (tester) async {
     final progress = await _pumpDrill(
       tester,
       extra: {
@@ -347,8 +436,7 @@ void main() {
     expect(find.textContaining('Correct!'), findsOneWidget);
   });
 
-  testWidgets('companion swap locks mid question and persists',
-      (tester) async {
+  testWidgets('companion swap locks mid question and persists', (tester) async {
     final progress = await _pumpDrill(
       tester,
       extra: {
@@ -363,13 +451,12 @@ void main() {
         find.widgetWithText(OutlinedButton, 'Swap'),
       );
     }
+
     expect(progress.companionSpriteId, isNull);
     expect((await swapButton()).onPressed, isNotNull);
 
     await _tapVisible(tester, find.text('Swap'));
-    await tester.tap(
-      find.widgetWithText(ListTile, 'Rust Runner • Common'),
-    );
+    await tester.tap(find.widgetWithText(ListTile, 'Rust Runner • Common'));
     await _pumpFrames(tester);
     expect(progress.companionSpriteId, 'rust_runner');
     expect(find.text('Bright Hint · 1 pt'), findsOneWidget);
@@ -382,8 +469,7 @@ void main() {
     expect((await swapButton()).onPressed, isNotNull);
   });
 
-  testWidgets('auto save resumes a run at the next question',
-      (tester) async {
+  testWidgets('auto save resumes a run at the next question', (tester) async {
     final progress = await _pumpDrill(tester);
     final pool = _multiplicationPool();
     for (var i = 0; i < 3; i++) {
@@ -425,8 +511,9 @@ void main() {
     expect(fresh.runSnapshot, isNull, reason: 'finishing clears the save');
   });
 
-  testWidgets('boundary restore presents the question unanswered',
-      (tester) async {
+  testWidgets('boundary restore presents the question unanswered', (
+    tester,
+  ) async {
     final pool = _multiplicationPool();
     final snapshot = RunSnapshot(
       grade: GradeLevel.five,
@@ -464,8 +551,7 @@ void main() {
       'hasProfile': true,
       'name': 'Cobus',
       'grade': 5,
-      'runSnapshot':
-          '{"grade":5,"strand":"number","kind":"drill","topic":"Multiplication facts","ids":["no_such_id"],"index":0,"results":[]}',
+      'runSnapshot': '{"grade":5,"strand":"number","kind":"drill","topic":"Multiplication facts","ids":["no_such_id"],"index":0,"results":[]}',
     });
     expect(stale.runSnapshot, isNull);
   });
@@ -489,7 +575,9 @@ void main() {
         results: const [true, true, false],
       ),
     );
-    await tester.pumpWidget(MathTutorApp(initialProgress: progress, initialId: 'test'));
+    await tester.pumpWidget(
+      MathTutorApp(initialProgress: progress, initialId: 'test'),
+    );
     await _pumpFrames(tester);
     expect(find.text('Continue your run'), findsOneWidget);
     expect(
@@ -523,19 +611,15 @@ void main() {
         shieldCharges: 0,
       ),
     );
-    await tester.pumpWidget(MathTutorApp(initialProgress: progress, initialId: 'test'));
+    await tester.pumpWidget(
+      MathTutorApp(initialProgress: progress, initialId: 'test'),
+    );
     await _pumpFrames(tester);
     expect(find.text('Continue your battle'), findsOneWidget);
-    expect(
-      find.textContaining('Boss 1'),
-      findsWidgets,
-    );
+    expect(find.textContaining('Boss 1'), findsWidgets);
     await _tapVisible(tester, find.text('Continue your battle'));
-    expect(find.textContaining('Round 2'), findsOneWidget);
-    expect(
-      find.text('HP ${boss.maxHp - 14} / ${boss.maxHp}'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Round 2 •'), findsOneWidget);
+    expect(find.text('HP ${boss.maxHp - 14} / ${boss.maxHp}'), findsOneWidget);
     expect(find.text('HP 80 / 96'), findsOneWidget);
   });
 
@@ -567,10 +651,7 @@ void main() {
     await _pumpFrames(tester);
 
     Future<void> answer(String option) async {
-      await _tapVisible(
-        tester,
-        find.widgetWithText(FilledButton, option),
-      );
+      await _tapVisible(tester, find.widgetWithText(FilledButton, option));
       for (var i = 0; i < 4; i++) {
         if (find.text(battleSkipLabel).evaluate().isEmpty) break;
         await tester.tap(find.text(battleSkipLabel));
@@ -605,14 +686,10 @@ void main() {
       find.text('HP ${snapshot.bossHp} / ${bossBefore.maxHp}'),
       findsOneWidget,
     );
-    expect(
-      find.text('HP ${snapshot.partyHp.first} / 96'),
-      findsOneWidget,
-    );
+    expect(find.text('HP ${snapshot.partyHp.first} / 96'), findsOneWidget);
   });
 
-  testWidgets('restart needs RESET typed and keeps the grade',
-      (tester) async {
+  testWidgets('restart needs RESET typed and keeps the grade', (tester) async {
     _tallView(tester);
     final progress = await _service({
       'hasProfile': true,
@@ -623,7 +700,9 @@ void main() {
       'skillPoints': 4,
       'battleWins': 2,
     });
-    await tester.pumpWidget(MathTutorApp(initialProgress: progress, initialId: 'test'));
+    await tester.pumpWidget(
+      MathTutorApp(initialProgress: progress, initialId: 'test'),
+    );
     await _pumpFrames(tester);
     await tester.tap(find.byIcon(Icons.settings));
     await _pumpFrames(tester);
@@ -631,8 +710,8 @@ void main() {
 
     await _tapVisible(tester, find.text('Restart progress'));
     FilledButton confirm() => tester.widget<FilledButton>(
-          find.widgetWithText(FilledButton, 'Restart progress'),
-        );
+      find.widgetWithText(FilledButton, 'Restart progress'),
+    );
     expect(confirm().onPressed, isNull);
 
     await tester.enterText(find.byType(TextField).last, 'RESET');

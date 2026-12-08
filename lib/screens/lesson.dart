@@ -10,6 +10,7 @@ import '../content/all.dart';
 import '../content/videos.dart';
 import '../models.dart';
 import '../services.dart';
+import '../speech.dart';
 import '../theme/game_theme.dart';
 import 'practice.dart';
 import 'sprites.dart';
@@ -40,12 +41,30 @@ class LessonScreen extends StatelessWidget {
     final animation = buildAnimation(example);
     final secondAnimation = buildSecondAnimation(example);
     final video = videoFor(lesson.grade, lesson.topic);
+    // Read aloud: the whole lesson body, the explanation
+    // and the worked example with its answer, which is
+    // already shown on this screen.
+    final narration = [
+      lesson.topic,
+      lesson.explanation,
+      'Worked example. ${example.question}',
+      ...example.steps,
+      'Answer: ${example.answer}',
+    ].join(' ');
     return Scaffold(
       appBar: AppBar(title: Text(lesson.topic)),
       body: AnimatedBackground(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            Align(
+              alignment: Alignment.centerRight,
+              child: SpeakButton(
+                text: narration,
+                speed: progress.speechSpeed,
+              ),
+            ),
+            const SizedBox(height: 8),
             const Text(
               'How it works',
               style: TextStyle(fontWeight: FontWeight.bold),

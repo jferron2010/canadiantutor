@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import '../models.dart';
 import '../provinces.dart';
 import '../services.dart';
+import '../speech.dart';
 import '../sprites/catalog.dart';
 import '../sprites/sprite_view.dart';
 import '../theme/game_theme.dart';
@@ -33,6 +34,10 @@ const String homeSavedText = 'Progress saved';
 const String settingsTitle = 'Settings';
 const String settingsGradeLabel = 'Your grade';
 const String settingsSaveLabel = 'Save';
+const String settingsSpeechLabel = 'Listening speed';
+const String settingsSpeechNote =
+    'The listen button reads lessons and questions aloud. '
+    'Slow suits new readers. The choice is saved right away.';
 const String restartLabel = 'Restart progress';
 const String restartTitle = 'Restart all progress?';
 const String restartBody =
@@ -67,6 +72,8 @@ List<String> allHomeStrings() {
     settingsTitle,
     settingsGradeLabel,
     settingsSaveLabel,
+    settingsSpeechLabel,
+    settingsSpeechNote,
     restartLabel,
     restartTitle,
     restartBody,
@@ -1147,6 +1154,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   late GradeLevel _grade;
   late String _provinceId;
   late String _themeId;
+  late SpeechSpeed _speechSpeed;
 
   @override
   void initState() {
@@ -1156,6 +1164,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _grade = profile.grade;
     _provinceId = profile.provinceId;
     _themeId = profile.themeId;
+    _speechSpeed = widget.progress.speechSpeed;
   }
 
   @override
@@ -1257,6 +1266,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onChanged: (v) {
                 if (v != null) setState(() => _themeId = v);
               },
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              settingsSpeechLabel,
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final speed in SpeechSpeed.values)
+                  ChoiceChip(
+                    label: Text(speed.label),
+                    selected: _speechSpeed == speed,
+                    onSelected: (_) async {
+                      setState(() => _speechSpeed = speed);
+                      await widget.progress.saveSpeechSpeed(speed);
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              settingsSpeechNote,
+              style: TextStyle(color: GamePalette.textSecondary, fontSize: 14),
             ),
             const SizedBox(height: 16),
             GameCard(

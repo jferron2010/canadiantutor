@@ -7,16 +7,20 @@
 // choices or taps to dismiss, because the choice is the
 // point of that moment.
 //
-// Sound: the app has no sound setting or audio today, so
-// the sound hook defaults to a muted no op. A hook only runs
-// when the caller passes soundOn true, which the store
-// defaults to false.
+// Sound: the app has no sound effects or audio files, so
+// the sound hook defaults to a muted no op. A hook only
+// runs when the caller passes soundOn true, which the
+// store defaults to false. Separately, when soundOn is
+// true and the caller passes a speech speed, the card
+// shows a listen button that reads the companion line
+// aloud with the device speech engine.
 // All user facing text avoids dashes, per the family rule.
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../speech.dart';
 import '../sprites/catalog.dart';
 import '../sprites/sprite_view.dart';
 import '../theme/game_theme.dart';
@@ -44,6 +48,15 @@ class EncouragementView extends StatefulWidget {
   final bool soundOn;
   final VoidCallback onSound;
 
+  /// Read aloud speed for the companion line. When set,
+  /// and the sound setting is on, a listen button appears
+  /// on the card and reads the shown line aloud with the
+  /// device speech engine. Null hides the button.
+  final SpeechSpeed? speechSpeed;
+
+  /// Test seam for the listen button's speech service.
+  final SpeechService? speechService;
+
   /// How long a non choice moment stays before it dismisses
   /// itself.
   final Duration autoDismissAfter;
@@ -56,6 +69,8 @@ class EncouragementView extends StatefulWidget {
     this.onChoice,
     this.soundOn = false,
     this.onSound = mutedEncouragementSound,
+    this.speechSpeed,
+    this.speechService,
     this.autoDismissAfter = const Duration(seconds: 7),
   });
 
@@ -153,6 +168,18 @@ class _EncouragementViewState extends State<EncouragementView>
                 ),
               ],
             ),
+            if (widget.soundOn && widget.speechSpeed != null) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: SpeakButton(
+                  text: moment.text,
+                  speed: widget.speechSpeed!,
+                  service: widget.speechService,
+                  compact: true,
+                ),
+              ),
+            ],
             if (moment.isChoice) ...[
               const SizedBox(height: 14),
               for (final choice in EncChoice.values) ...[

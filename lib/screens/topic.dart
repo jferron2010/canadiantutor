@@ -16,6 +16,7 @@ import '../encouragement/encouragement_view.dart';
 import '../content/scenarios.dart';
 import '../models.dart';
 import '../services.dart';
+import '../speech.dart';
 import '../theme/game_theme.dart';
 import 'lesson.dart';
 import 'practice.dart';
@@ -246,6 +247,7 @@ class _TopicScreenState extends State<TopicScreen> {
                 sprite: widget.progress.companionSprite,
                 onDismiss: () => setState(() => _encMoment = null),
                 soundOn: _encRunner?.store.soundOn ?? false,
+                speechSpeed: widget.progress.speechSpeed,
               ),
             ],
             if (complete) ...[
@@ -352,6 +354,14 @@ class DeepDiveScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            Align(
+              alignment: Alignment.centerRight,
+              child: SpeakButton(
+                text: '${lesson.topic}. ${text ?? noDeepDiveText}',
+                speed: progress.speechSpeed,
+              ),
+            ),
+            const SizedBox(height: 8),
             Text(
               lesson.topic,
               style: Theme.of(context).textTheme.titleLarge,
@@ -441,6 +451,14 @@ class ScenarioScreen extends StatelessWidget {
                 ),
               )
             else ...[
+              Align(
+                alignment: Alignment.centerRight,
+                child: SpeakButton(
+                  text: '${set.title}. ${set.story}',
+                  speed: progress.speechSpeed,
+                ),
+              ),
+              const SizedBox(height: 8),
               Text(
                 set.title,
                 style: Theme.of(context).textTheme.titleLarge,

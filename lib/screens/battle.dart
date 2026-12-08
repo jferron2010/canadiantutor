@@ -1565,6 +1565,7 @@ class _BattleScreenState extends State<BattleScreen>
             sprite: widget.progress.companionSprite,
             onDismiss: () => setState(() => _encMoment = null),
             soundOn: _encRunner?.store.soundOn ?? false,
+            speechSpeed: widget.progress.speechSpeed,
           ),
         ],
         const SizedBox(height: 24),

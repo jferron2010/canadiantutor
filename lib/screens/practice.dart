@@ -21,6 +21,7 @@ import '../content/lessons.dart';
 import '../models.dart';
 import '../practice_run.dart';
 import '../services.dart';
+import '../speech.dart';
 import '../sprite_skills.dart';
 import '../sprites/sprite_view.dart';
 import '../theme/game_theme.dart';
@@ -524,6 +525,14 @@ class _DrillScreenState extends State<DrillScreen> with _RunBehaviour {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        Align(
+          alignment: Alignment.centerRight,
+          child: SpeakButton(
+            text: speechTextForExercise(item),
+            speed: progress.speechSpeed,
+          ),
+        ),
+        const SizedBox(height: 8),
         CompanionBar(
           progress: progress,
           sprite: progress.companionSprite,
@@ -624,6 +633,7 @@ class _DrillScreenState extends State<DrillScreen> with _RunBehaviour {
             onDismiss: encDismissMoment,
             onChoice: _encChoice,
             soundOn: encSoundOn,
+            speechSpeed: progress.speechSpeed,
           ),
         ],
       ],
@@ -646,6 +656,7 @@ class _DrillScreenState extends State<DrillScreen> with _RunBehaviour {
             onDismiss: encDismissSummaryMoment,
             onChoice: _encChoice,
             soundOn: encSoundOn,
+            speechSpeed: progress.speechSpeed,
           ),
           const SizedBox(height: 16),
         ],
@@ -1248,6 +1259,14 @@ class _WordProblemScreenState extends State<WordProblemScreen>
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        Align(
+          alignment: Alignment.centerRight,
+          child: SpeakButton(
+            text: speechTextForExercise(item),
+            speed: progress.speechSpeed,
+          ),
+        ),
+        const SizedBox(height: 8),
         CompanionBar(
           progress: progress,
           sprite: progress.companionSprite,
@@ -1300,6 +1319,7 @@ class _WordProblemScreenState extends State<WordProblemScreen>
             onDismiss: encDismissMoment,
             onChoice: _encChoice,
             soundOn: encSoundOn,
+            speechSpeed: progress.speechSpeed,
           ),
         ],
       ],
@@ -1321,6 +1341,7 @@ class _WordProblemScreenState extends State<WordProblemScreen>
             onDismiss: encDismissSummaryMoment,
             onChoice: _encChoice,
             soundOn: encSoundOn,
+            speechSpeed: progress.speechSpeed,
           ),
           const SizedBox(height: 16),
         ],

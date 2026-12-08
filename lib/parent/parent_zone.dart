@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models.dart';
 import '../services.dart';
+import '../speech.dart';
 import 'dashboard_data.dart';
 import 'export_import.dart';
 import 'parent_store.dart';
@@ -421,7 +422,73 @@ class _DashboardView extends StatelessWidget {
           childName: dashboard.childName,
           parentStore: parentStore,
         ),
+        _SpeechSettingsCard(
+          key: ValueKey('speech_$profileId'),
+          progress: progress,
+        ),
       ],
+    );
+  }
+}
+
+/// The read aloud speed for one child: Slow or Normal.
+/// Saved into the child's own profile the moment it is
+/// tapped, the same store the child facing Settings uses.
+class _SpeechSettingsCard extends StatefulWidget {
+  final ProgressService progress;
+
+  const _SpeechSettingsCard({super.key, required this.progress});
+
+  @override
+  State<_SpeechSettingsCard> createState() => _SpeechSettingsCardState();
+}
+
+class _SpeechSettingsCardState extends State<_SpeechSettingsCard> {
+  late SpeechSpeed _speed;
+
+  @override
+  void initState() {
+    super.initState();
+    _speed = widget.progress.speechSpeed;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Listening speed',
+              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'The listen button reads lessons and questions aloud '
+              'at this speed. Slow is the starting speed for '
+              'grades 1 to 3 and Normal from grade 4 up, until '
+              'someone chooses here or in the child settings.',
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final speed in SpeechSpeed.values)
+                  ChoiceChip(
+                    label: Text(speed.label),
+                    selected: _speed == speed,
+                    onSelected: (_) async {
+                      setState(() => _speed = speed);
+                      await widget.progress.saveSpeechSpeed(speed);
+                    },
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

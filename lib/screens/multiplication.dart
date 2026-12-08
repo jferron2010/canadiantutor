@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import '../content/multiplication.dart';
 import '../models.dart';
 import '../services.dart';
+import '../speech.dart';
 import '../theme/game_theme.dart';
 
 class MultiplicationHomeScreen extends StatelessWidget {
@@ -185,6 +186,14 @@ class _MultiplicationRunScreenState extends State<MultiplicationRunScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Align(
+              alignment: Alignment.centerRight,
+              child: SpeakButton(
+                text: 'What is ${q.prompt}?',
+                speed: widget.progress.speechSpeed,
+              ),
+            ),
+            const SizedBox(height: 8),
             Text(
               'Question ${_index + 1} of ${_questions.length}',
               style: const TextStyle(

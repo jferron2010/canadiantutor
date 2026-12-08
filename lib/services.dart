@@ -39,6 +39,7 @@ import 'battle/battle_engine.dart';
 import 'content/all.dart';
 import 'content/scenarios.dart';
 import 'models.dart';
+import 'speech.dart';
 import 'sprites/accomplishments.dart';
 import 'sprites/catalog.dart';
 
@@ -357,6 +358,26 @@ class ProgressService extends ChangeNotifier {
     await prefs.setInt('grade', profile.grade.number);
     await prefs.setString('provinceId', profile.provinceId);
     await prefs.setString('themeId', profile.themeId);
+    await _stampSaved();
+    notifyListeners();
+  }
+
+  // Read aloud speed, stored per profile. Until someone
+  // chooses, the default follows the grade: Slow for
+  // grades 1 to 3, Normal from grade 4 up.
+
+  /// The speed someone picked in Settings or the parent
+  /// zone, or null when nobody has chosen yet.
+  SpeechSpeed? get speechSpeedChoice =>
+      SpeechSpeedInfo.fromKey(prefs.getString('speechSpeed'));
+
+  /// The speed the listen button reads at: the stored
+  /// choice when there is one, else the grade default.
+  SpeechSpeed get speechSpeed =>
+      speechSpeedChoice ?? defaultSpeechSpeedFor(profile.grade);
+
+  Future<void> saveSpeechSpeed(SpeechSpeed speed) async {
+    await prefs.setString('speechSpeed', speed.key);
     await _stampSaved();
     notifyListeners();
   }

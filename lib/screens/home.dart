@@ -326,10 +326,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     progressText:
                         'Pin ${progress.battleCorrectNeeded} more clues to finish the case board.',
                     buttonText: 'Open the case board',
-                    onTap: () => _open(
-                      context,
-                      DetectiveCaseScreen(progress: progress),
-                    ),
+                    onTap: () =>
+                        _open(context, DetectiveCaseScreen(progress: progress)),
                   )
                 else if (profileNow.themeId == 'garden')
                   _ThemeCapstoneCard(
@@ -369,10 +367,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   title: 'Themes',
                   subtitle:
                       'Current theme: ${themePackById(profileNow.themeId).name}. Switch any time.',
-                  onTap: () => _open(
-                    context,
-                    ThemePickerScreen(progress: progress),
-                  ),
+                  onTap: () =>
+                      _open(context, ThemePickerScreen(progress: progress)),
                 ),
                 const SizedBox(height: 16),
                 _SkillTile(
@@ -607,64 +603,82 @@ class _BossCard extends StatelessWidget {
     final available = progress.battleAvailable;
     return GameCard(
       accent: available ? GamePalette.neonPink : GamePalette.panelBorder,
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Transform.scale(
-            scaleX: -1,
-            child: SpriteView(sprite: boss.sprite, size: 64),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  battleCardTitle,
-                  style: TextStyle(
-                    color: GamePalette.textPrimary,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 17,
-                  ),
-                ),
-                if (progress.unlockedCount == 0)
-                  const Text(
-                    battleCardNoSprites,
-                    style: TextStyle(color: GamePalette.textSecondary),
-                  )
-                else if (available) ...[
-                  const Text(
-                    homeBossReadyText,
-                    style: TextStyle(
-                      color: GamePalette.neonPink,
-                      fontWeight: FontWeight.w800,
+          Row(
+            children: [
+              Transform.scale(
+                scaleX: -1,
+                child: SpriteView(sprite: boss.sprite, size: 64),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      battleCardTitle,
+                      style: TextStyle(
+                        color: GamePalette.textPrimary,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                      ),
                     ),
-                  ),
-                  Text(
-                    battleCardReady(boss, topic: progress.battleEarningTopic),
-                    style: const TextStyle(color: GamePalette.textSecondary),
-                  ),
-                ] else ...[
-                  Text(
-                    homeBossProgressText(progress.battleCorrectNeeded),
-                    style: const TextStyle(color: GamePalette.textSecondary),
-                  ),
-                  const SizedBox(height: 6),
-                  MeterBar(
-                    fraction:
-                        progress.battleCorrectSince / progress.battleThreshold,
-                    color: GamePalette.neonPink,
-                    height: 10,
-                  ),
-                ],
-              ],
-            ),
+                    if (progress.unlockedCount == 0)
+                      const Text(
+                        battleCardNoSprites,
+                        style: TextStyle(color: GamePalette.textSecondary),
+                      )
+                    else if (available) ...[
+                      const Text(
+                        homeBossReadyText,
+                        style: TextStyle(
+                          color: GamePalette.neonPink,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        battleCardReady(
+                          boss,
+                          topic: progress.battleEarningTopic,
+                        ),
+                        style: const TextStyle(
+                          color: GamePalette.textSecondary,
+                        ),
+                      ),
+                    ] else ...[
+                      Text(
+                        homeBossProgressText(progress.battleCorrectNeeded),
+                        style: const TextStyle(
+                          color: GamePalette.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      MeterBar(
+                        fraction:
+                            progress.battleCorrectSince /
+                            progress.battleThreshold,
+                        color: GamePalette.neonPink,
+                        height: 10,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
           ),
-          if (available)
+          // The fight button goes below the text, like the theme
+          // capstone cards, so it can never squeeze the text
+          // column sideways.
+          if (available) ...[
+            const SizedBox(height: 12),
             GlowButton(
               onPressed: onFight,
               color: GamePalette.neonPink,
               child: const Text(battleCardButton),
             ),
+          ],
         ],
       ),
     );
@@ -699,52 +713,63 @@ class _ThemeCapstoneCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final available = progress.battleAvailable;
+    // The button sits below the text, never beside it. A long
+    // button label in the same Row is measured first with
+    // unbounded width and starves the text column down to
+    // nothing, which wrapped the title letter by letter.
     return GameCard(
       accent: available ? accent : GamePalette.panelBorder,
       onTap: onTap,
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(icon, size: 44, color: accent),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: GamePalette.textPrimary,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 17,
-                  ),
+          Row(
+            children: [
+              Icon(icon, size: 44, color: accent),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: GamePalette.textPrimary,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                      ),
+                    ),
+                    if (available)
+                      Text(
+                        readyText,
+                        style: TextStyle(
+                          color: accent,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      )
+                    else ...[
+                      Text(
+                        progressText,
+                        style: const TextStyle(
+                          color: GamePalette.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      MeterBar(
+                        fraction:
+                            progress.battleCorrectSince /
+                            progress.battleThreshold,
+                        color: accent,
+                        height: 10,
+                      ),
+                    ],
+                  ],
                 ),
-                if (available)
-                  Text(
-                    readyText,
-                    style: TextStyle(color: accent, fontWeight: FontWeight.w800),
-                  )
-                else ...[
-                  Text(
-                    progressText,
-                    style: const TextStyle(color: GamePalette.textSecondary),
-                  ),
-                  const SizedBox(height: 6),
-                  MeterBar(
-                    fraction:
-                        progress.battleCorrectSince / progress.battleThreshold,
-                    color: accent,
-                    height: 10,
-                  ),
-                ],
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          GlowButton(
-            onPressed: onTap,
-            color: accent,
-            child: Text(buttonText),
-          ),
+          const SizedBox(height: 12),
+          GlowButton(onPressed: onTap, color: accent, child: Text(buttonText)),
         ],
       ),
     );
@@ -772,14 +797,19 @@ class _ProgressCard extends StatelessWidget {
             children: [
               const Icon(Icons.local_fire_department, color: Colors.orange),
               const SizedBox(width: 8),
-              Text(
-                'Streak: ${progress.streakDays} day${progress.streakDays == 1 ? '' : 's'}',
-                style: Theme.of(context).textTheme.titleMedium,
+              Expanded(
+                child: Text(
+                  'Streak: ${progress.streakDays} day${progress.streakDays == 1 ? '' : 's'}',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
-              const Spacer(),
-              Text(
-                '$totalCorrect correct out of $totalAttempts',
-                style: Theme.of(context).textTheme.bodyMedium,
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  '$totalCorrect correct out of $totalAttempts',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  textAlign: TextAlign.end,
+                ),
               ),
             ],
           ),
@@ -1229,6 +1259,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 8),
             DropdownButtonFormField<String>(
               value: _provinceId,
+              isExpanded: true,
               decoration: const InputDecoration(border: OutlineInputBorder()),
               items: [
                 for (final pack in provincePacks)
@@ -1252,6 +1283,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 8),
             DropdownButtonFormField<String>(
               value: _themeId,
+              isExpanded: true,
               decoration: const InputDecoration(border: OutlineInputBorder()),
               items: [
                 for (final pack in themePacks)

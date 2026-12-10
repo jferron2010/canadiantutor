@@ -69,9 +69,8 @@ class _ParentZoneScreenState extends State<ParentZoneScreen> {
   }
 
   void _snack(String message) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _shareReport(ChildDashboard dashboard) async {
@@ -84,25 +83,20 @@ class _ParentZoneScreenState extends State<ParentZoneScreen> {
 
   Future<void> _previewReport(ChildDashboard dashboard) async {
     final bytes = await const PdfWeeklyReportBuilder().buildPdf(dashboard);
-    await Printing.layoutPdf(
-      onLayout: (_) async => Uint8List.fromList(bytes),
-    );
+    await Printing.layoutPdf(onLayout: (_) async => Uint8List.fromList(bytes));
   }
 
   Future<void> _export(String profileId, String childName) async {
     final raw = await SharedPreferences.getInstance();
     final json = exportProfileJson(raw, profileId);
     final safeName = childName.replaceAll(RegExp(r'[^A-Za-z0-9]'), '_');
-    await Share.shareXFiles(
-      [
-        XFile.fromData(
-          utf8.encode(json),
-          name: '${safeName}_progress.json',
-          mimeType: 'application/json',
-        ),
-      ],
-      text: 'Progress export for $childName',
-    );
+    await Share.shareXFiles([
+      XFile.fromData(
+        utf8.encode(json),
+        name: '${safeName}_progress.json',
+        mimeType: 'application/json',
+      ),
+    ], text: 'Progress export for $childName');
   }
 
   Future<void> _import(String targetId, String targetName) async {
@@ -249,13 +243,24 @@ class _DashboardView extends StatelessWidget {
   });
 
   Widget _row(String label, String value) {
+    // Both sides flex: a long value measured at its natural
+    // width used to leave the label zero width, so the label
+    // wrapped letter by letter down the card.
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Flexible(child: Text(label)),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
+          Expanded(flex: 3, child: Text(label)),
+          const SizedBox(width: 12),
+          Flexible(
+            flex: 2,
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
         ],
       ),
     );
@@ -303,7 +308,10 @@ class _DashboardView extends StatelessWidget {
           _row('Bosses beaten', '${dashboard.bossesBeaten}'),
           for (final band in AgeBand.values)
             if ((dashboard.bossesBeatenByBand[band] ?? 0) > 0)
-              _row('Bosses beaten, ${band.label}', '${dashboard.bossesBeatenByBand[band]}'),
+              _row(
+                'Bosses beaten, ${band.label}',
+                '${dashboard.bossesBeatenByBand[band]}',
+              ),
         ]),
         _section('Accuracy by strand', [
           if (dashboard.totalAttempted == 0)
@@ -321,7 +329,7 @@ class _DashboardView extends StatelessWidget {
                 row.total == 0
                     ? 'Not started yet'
                     : '${row.percent} percent (${row.correct} of '
-                        '${row.total})',
+                          '${row.total})',
               ),
           ],
         ]),
@@ -346,10 +354,7 @@ class _DashboardView extends StatelessWidget {
         _section('Encouragement', [
           _row('Sessions this week', '${dashboard.sessionsThisWeek}'),
           _row('Best streak of correct answers', '${dashboard.bestRun}'),
-          _row(
-            'Comebacks after a wrong first try',
-            '${dashboard.comebacks}',
-          ),
+          _row('Comebacks after a wrong first try', '${dashboard.comebacks}'),
           _row(
             'Topics finished after missed questions',
             '${dashboard.topicsPushedThrough}',
@@ -380,13 +385,14 @@ class _DashboardView extends StatelessWidget {
             'ready to preview, save, or share.',
           ),
           const SizedBox(height: 8),
-          Row(
+          Wrap(
+            spacing: 10,
+            runSpacing: 8,
             children: [
               FilledButton(
                 onPressed: () => onPreviewReport(dashboard),
                 child: const Text('Preview report'),
               ),
-              const SizedBox(width: 10),
               OutlinedButton(
                 onPressed: () => onShareReport(dashboard),
                 child: const Text('Share report'),
@@ -402,13 +408,14 @@ class _DashboardView extends StatelessWidget {
             'import replaces it.',
           ),
           const SizedBox(height: 8),
-          Row(
+          Wrap(
+            spacing: 10,
+            runSpacing: 8,
             children: [
               FilledButton(
                 onPressed: onExport,
                 child: const Text('Export progress'),
               ),
-              const SizedBox(width: 10),
               OutlinedButton(
                 onPressed: onImport,
                 child: const Text('Import progress'),
@@ -538,9 +545,7 @@ class _LockSettingsCardState extends State<_LockSettingsCard> {
         setState(() => _message = 'Lock removed.');
       case ProfileLockMode.picture:
         if (_pictures.length != 3) {
-          setState(
-            () => _message = 'Pick exactly three pictures, in order.',
-          );
+          setState(() => _message = 'Pick exactly three pictures, in order.');
           return;
         }
         await widget.parentStore.setLock(
@@ -579,10 +584,7 @@ class _LockSettingsCardState extends State<_LockSettingsCard> {
           children: [
             Text(
               'Profile lock for ${widget.childName}',
-              style: const TextStyle(
-                fontWeight: FontWeight.w800,
-                fontSize: 16,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
             ),
             const SizedBox(height: 4),
             const Text(

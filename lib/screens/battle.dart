@@ -260,9 +260,7 @@ List<String> allBattleStrings() {
 /// empty.
 List<MathExercise> battlePoolFor(ProgressService progress) {
   final pool0 = progress.profile.provinceId == 'alberta'
-      ? allExercisesAnyProvince
-          .where((e) => e.id.startsWith('ab'))
-          .toList()
+      ? allExercisesAnyProvince.where((e) => e.id.startsWith('ab')).toList()
       : allExercises;
   final earning = progress.battleEarningInfo;
   if (earning != null) {
@@ -1062,51 +1060,58 @@ class _BattleScreenState extends State<BattleScreen>
                 accent: GamePalette.neonPink,
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Transform.translate(
-                          offset: Offset(-140 * (1 - slide), 0),
-                          child: SpriteView(
-                            sprite: lead,
-                            size: 120,
-                            animated: true,
+                    // The two fighters and the VS chip are fixed
+                    // widths that add up to more than a narrow
+                    // phone card, so let the row scale down a
+                    // touch instead of overflowing.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Transform.translate(
+                            offset: Offset(-140 * (1 - slide), 0),
+                            child: SpriteView(
+                              sprite: lead,
+                              size: 120,
+                              animated: true,
+                            ),
                           ),
-                        ),
-                        Transform.scale(
-                          scale: vsScale,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: GamePalette.gold,
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: GamePalette.gold.withValues(
-                                    alpha: 0.6,
+                          Transform.scale(
+                            scale: vsScale,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: GamePalette.gold,
+                                borderRadius: BorderRadius.circular(12),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: GamePalette.gold.withValues(
+                                      alpha: 0.6,
+                                    ),
+                                    blurRadius: 16,
                                   ),
-                                  blurRadius: 16,
+                                ],
+                              ),
+                              child: const Text(
+                                battleVsLabel,
+                                style: TextStyle(
+                                  color: Color(0xFF4A3200),
+                                  fontSize: 26,
+                                  fontWeight: FontWeight.w900,
                                 ),
-                              ],
-                            ),
-                            child: const Text(
-                              battleVsLabel,
-                              style: TextStyle(
-                                color: Color(0xFF4A3200),
-                                fontSize: 26,
-                                fontWeight: FontWeight.w900,
                               ),
                             ),
                           ),
-                        ),
-                        Transform.translate(
-                          offset: Offset(140 * (1 - slide), 0),
-                          child: BossPortrait(boss: _boss, size: 140),
-                        ),
-                      ],
+                          Transform.translate(
+                            offset: Offset(140 * (1 - slide), 0),
+                            child: BossPortrait(boss: _boss, size: 140),
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 12),
                     Text(

@@ -147,13 +147,11 @@ const Map<String, String> _folded = {
 
 /// Extra words for each strand, beyond its label.
 const Map<Strand, String> _strandKeywords = {
-  Strand.number:
-      'number numbers whole fractions decimals percents integers',
+  Strand.number: 'number numbers whole fractions decimals percents integers',
   Strand.algebra: 'algebra patterns equations variables solve',
   Strand.data: 'data graphs charts probability average statistics',
   Strand.spatial: 'space shape geometry angles area volume measurement',
-  Strand.financial:
-      'money dollars financial finance budget saving interest cost price tax loans',
+  Strand.financial: 'money dollars financial finance budget saving interest cost price tax loans',
 };
 
 /// Extra keywords by topic name, for teacher words that are not
@@ -253,8 +251,10 @@ const Map<String, String> _topicKeywords = {
   'Volume of a cylinder': 'radius',
   'Surface area of a cylinder': 'radius net',
   'Volume and capacity': 'litres millilitres ml',
-  'Metric conversions': 'convert units metres centimetres litres grams kg cm mm',
-  'Quadrilaterals': 'square rectangle parallelogram trapezoid rhombus four sides',
+  'Metric conversions':
+      'convert units metres centimetres litres grams kg cm mm',
+  'Quadrilaterals':
+      'square rectangle parallelogram trapezoid rhombus four sides',
   'Coordinate grid': 'points plane x y',
   'Coordinate grid in four quadrants': 'points negative quadrants x y',
   'Slides, flips, and turns': 'transformations translation reflection rotation',
@@ -314,7 +314,18 @@ bool _wordMatches(String queryWord, String word) {
 /// Every searchable topic: the 114 lesson topics plus the word
 /// problem topics, each with its grade, strand, and question
 /// count.
+///
+/// The index is built once and cached: building it scans the
+/// whole exercise pool once per lesson, and the content is
+/// static, so rebuilding it for every query made an exhaustive
+/// search test (and the search screen) pathologically slow.
+List<TopicEntry>? _topicEntriesCache;
+
 List<TopicEntry> allTopicEntries() {
+  return _topicEntriesCache ??= _buildTopicEntries();
+}
+
+List<TopicEntry> _buildTopicEntries() {
   final entries = <TopicEntry>[];
 
   TopicEntry build(
@@ -343,12 +354,11 @@ List<TopicEntry> allTopicEntries() {
   }
 
   for (final lesson in allLessons) {
-    final count = exercisesFor(lesson.grade, lesson.strand)
-        .where((e) => e.isDrill && e.topic == lesson.topic)
-        .length;
-    entries.add(
-      build(lesson.grade, lesson.strand, lesson.topic, false, count),
-    );
+    final count = exercisesFor(
+      lesson.grade,
+      lesson.strand,
+    ).where((e) => e.isDrill && e.topic == lesson.topic).length;
+    entries.add(build(lesson.grade, lesson.strand, lesson.topic, false, count));
   }
 
   final seenWordTopics = <String>{};
@@ -381,14 +391,12 @@ List<TopicEntry> searchTopics(String query, [List<TopicEntry>? entries]) {
     final number = int.tryParse(queryWords[i + 1]);
     if (number == null || number < 1 || number > 12) continue;
     pool = pool.where((e) => e.grade.number == number).toList();
-    queryWords = [
-      ...queryWords.sublist(0, i),
-      ...queryWords.sublist(i + 2),
-    ];
+    queryWords = [...queryWords.sublist(0, i), ...queryWords.sublist(i + 2)];
     break;
   }
   if (queryWords.isEmpty) {
-    final sorted = [...pool]..sort((a, b) {
+    final sorted = [...pool]
+      ..sort((a, b) {
         final byTopic = a.topic.compareTo(b.topic);
         return byTopic != 0 ? byTopic : a.strand.key.compareTo(b.strand.key);
       });

@@ -425,12 +425,13 @@ List<MathExercise> _examMore() {
           case 0:
             final vx = -b / (2 * a);
             final ans = a * vx * vx + b * vx;
+            final approx = (ans * 100).round() / 100 != ans;
             return _ex(id, Strand.algebra, 'Exam readiness: functions',
-                'What is the minimum value of f(x) = ${a}x² ${_term(b)}x?',
+                'What is the minimum value of f(x) = ${a}x² ${_term(b)}x? Round your answer to two decimal places.',
                 ans,
                 [
-                  'The vertex sits at x = ${_f(vx)}.',
-                  'f(${_f(vx)}) = ${_f(ans)}.',
+                  'The vertex sits at x ${approx ? '≈' : '='} ${_f(vx)}.',
+                  'f(${_f(vx)}) ${approx ? '≈' : '='} ${_f(ans)}.',
                   'The minimum value is ${_f(ans)}.',
                 ],
                 'The minimum sits at the vertex.');
@@ -773,7 +774,7 @@ List<MathExercise> _dataMore() {
             final totalCount = set.length + 1;
             final combined = (sum + extra) / totalCount;
             return _ex(id, Strand.data, 'One variable data analysis',
-                'A class records scores ${set.join(', ')}. One more score of $extra is added. What is the new mean of all the scores?',
+                'A class records scores ${set.join(', ')}. One more score of $extra is added. What is the new mean of all the scores? Round your answer to two decimal places.',
                 combined,
                 [
                   'The first scores total $sum.',
@@ -836,7 +837,7 @@ List<MathExercise> _annMore() {
           case 1:
             final interest = fv - pmt * n;
             return _ex(id, Strand.financial, 'Annuities and future value',
-                'Deposits of \$${_f(pmt)} at the end of each period for $n periods at ${_f(r * 100)} percent per period grow to \$${_f(fv)}. How much of that final amount is interest, in dollars?',
+                'Deposits of \$${_f(pmt)} at the end of each period for $n periods at ${_f(r * 100)} percent per period grow to \$${_f(fv)}. How much of that final amount is interest, in dollars? Give your answer to two decimal places.',
                 interest,
                 [
                   'The deposits themselves total $n × ${_f(pmt)} = ${_f(pmt * n)}.',
@@ -995,8 +996,8 @@ List<MathExercise> _moMore() {
                 'A mortgage of \$${fmtInt(p.toInt())} at a monthly rate of ${_f(r * 100)} percent over $n payments has monthly payment M = P × i(1 + i)^n ÷ ((1 + i)^n $minus 1). How much total interest is paid over the $n payments, to two decimal places, in dollars?',
                 interest,
                 [
-                  'Here (1 + i)^n = ${_f4(growth)}, so M = \$${_f(m)}.',
-                  'Total paid = ${_f(m)} × $n = ${_f(m * n)}. Interest is that minus the principal ${_f(p)}.',
+                  'Here (1 + i)^n ≈ ${_f4(growth)}, so M ≈ \$${_f(m)}.',
+                  'Total paid ≈ ${_f(m)} × $n ≈ ${_f(m * n)}. Interest is that minus the principal ${_f(p)}.',
                   'The total interest paid is \$${_f(interest)}.',
                 ],
                 'Interest is everything paid beyond the principal.',
@@ -1018,8 +1019,8 @@ List<MathExercise> _moMore() {
                 'A lender quotes a monthly payment of \$${_f(wrong)} for a mortgage of \$${fmtInt(p.toInt())} at a monthly rate of ${_f(r * 100)} percent over $n payments. Using M = P × i(1 + i)^n ÷ ((1 + i)^n $minus 1), what should the payment actually be, to two decimal places, in dollars?',
                 m,
                 [
-                  'Here (1 + i)^n = ${_f4(growth)}.',
-                  'M = ${_f(p)} × ${_f4(r)} × ${_f4(growth)} ÷ ${_f4(growth - 1)} = ${_f(m)}, not ${_f(wrong)}.',
+                  'Here (1 + i)^n ≈ ${_f4(growth)}.',
+                  'M = ${_f(p)} × ${_f4(r)} × ${_f4(growth)} ÷ ${_f4(growth - 1)} ≈ ${_f(m)}, not ${_f(wrong)}.',
                   'The payment should be \$${_f(m)}.',
                 ],
                 'Run the formula and compare with the quote.',

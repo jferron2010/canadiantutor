@@ -735,17 +735,17 @@ List<MathExercise> _fracSetMore() {
   ];
   const errorItems = [
     (4, 10, 'beads', 'purple', ['1/2', '4/12', '1/10']),
-    (3, 9, 'blocks', 'black', ['1/4', '3/12', '1/9']),
-    (5, 8, 'pens', 'red', ['1/2', '5/10', '1/8']),
+    (3, 9, 'blocks', 'black', ['1/4', '2/9', '1/9']),
+    (5, 8, 'pens', 'red', ['1/2', '3/8', '1/8']),
   ];
   const outItems = [
     (7, 14, 'stickers', 'stars', ['1/3', '7/10', '1/14']),
-    (5, 15, 'cards', 'striped', ['1/2', '5/10', '1/15']),
+    (5, 15, 'cards', 'striped', ['1/2', '5/12', '1/15']),
     (9, 12, 'shells', 'white', ['1/2', '9/10', '1/12']),
   ];
   const bothItems = [
     (2, 3, 10, 'cups', 'blue', 'green', ['1/3', '5/12', '1/10']),
-    (3, 2, 8, 'hats', 'red', 'black', ['1/2', '5/10', '1/8']),
+    (3, 2, 8, 'hats', 'red', 'black', ['1/2', '3/8', '1/8']),
   ];
   return [
     for (var i = 0; i < notItems.length; i++)
@@ -1383,7 +1383,7 @@ List<MathExercise> _probMore() {
   const errorItems = [
     ('Ola says the probability of rolling a 5 on a number cube numbered 1 to 6 is 1/5. What is the probability, in lowest terms?', 1, 6, ['1/2', '1/3', '5/6']),
     ('A bag has 6 red counters and 2 blue counters. Sam says the probability of picking a blue counter is 2/6. What is the probability, in lowest terms?', 2, 8, ['1/2', '2/10', '1/8']),
-    ('A spinner has 10 equal parts and 4 parts are striped. Zoe says the probability of landing on a striped part is 4/6. What is the probability, in lowest terms?', 4, 10, ['1/2', '4/8', '1/10']),
+    ('A spinner has 10 equal parts and 4 parts are striped. Zoe says the probability of landing on a striped part is 4/6. What is the probability, in lowest terms?', 4, 10, ['1/2', '3/10', '1/10']),
   ];
   const altItems = [
     ('Out of 9 marbles in a bag, 6 are spotted. One marble is picked without looking. How likely is it, as a fraction, that the marble is spotted?', 6, 9, ['1/3', '6/10', '1/9']),

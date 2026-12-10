@@ -850,7 +850,7 @@ List<MathExercise> _wpFinance11() {
           answerValue: ans,
           steps: [
             'Put PMT = ${_f(pmt)}, i = ${_f4(r)}, and n = $n into the formula.',
-            'FV = ${_f(pmt)} × (${_f4(pow(1 + r, n))} $minus 1) ÷ ${_f(r)} = ${_f(ans)}.',
+            'FV = ${_f(pmt)} × (${_f4(pow(1 + r, n))} $minus 1) ÷ ${_f(r)} ≈ ${_f(ans)}.',
             'The account holds \$${_f(ans)}.',
           ],
           hint: 'Use the annuity formula as given.',

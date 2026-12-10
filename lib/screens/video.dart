@@ -157,16 +157,28 @@ class _VideoScreenState extends State<VideoScreen> {
 
   void _onReady() {
     _timeout?.cancel();
-    if (mounted && !_ready) {
-      setState(() => _ready = true);
-    }
+    if (!mounted || _ready) return;
+    // The player can report ready from inside its own build,
+    // where setState is forbidden. Always defer to after the
+    // current frame so the callback is safe whenever it fires.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_ready && !_failed) {
+        setState(() => _ready = true);
+      }
+    });
   }
 
   void _onError() {
     _timeout?.cancel();
-    if (mounted && !_failed) {
-      setState(() => _failed = true);
-    }
+    if (!mounted || _failed) return;
+    // Same hazard as _onReady: a load error can be reported
+    // during build, so the state change waits for the frame
+    // to finish.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_failed) {
+        setState(() => _failed = true);
+      }
+    });
   }
 
   void _retry() {
@@ -189,9 +201,7 @@ class _VideoScreenState extends State<VideoScreen> {
     final video = widget.video;
     final builder = widget.playerBuilder ?? youtubeVideoPlayer;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.lesson.topic),
-      ),
+      appBar: AppBar(title: Text(widget.lesson.topic)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -272,10 +282,7 @@ class _OfflineCard extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
-            FilledButton(
-              onPressed: onRetry,
-              child: const Text('Try again'),
-            ),
+            FilledButton(onPressed: onRetry, child: const Text('Try again')),
           ],
         ),
       ),

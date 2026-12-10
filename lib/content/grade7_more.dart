@@ -57,6 +57,17 @@ MathExercise _txt(
 
 String _m(double v) => '\$${fmtNum(v)}';
 
+/// A decimal shown with up to three decimal places, so a value
+/// like 0.125 is not rounded away to two places.
+String _decText(double v) {
+  var s = v.toStringAsFixed(3);
+  while (s.endsWith('0')) {
+    s = s.substring(0, s.length - 1);
+  }
+  if (s.endsWith('.')) s = s.substring(0, s.length - 1);
+  return s;
+}
+
 List<MathExercise> get grade7MoreDrills => [
   ..._x7likeTerms(),
   ..._x7equations(),
@@ -481,7 +492,7 @@ List<MathExercise> _x7patterns() {
       ),
     );
   }
-  const bItems = [(20, 3, 8), (5, 4, -3), (30, 2, 10)];
+  const bItems = [(20, 3, 8), (5, 4, -4), (30, 2, 10)];
   for (var i = 0; i < bItems.length; i++) {
     final (start, n, target) = bItems[i];
     final change = (target - start) ~/ (n - 1);
@@ -882,12 +893,12 @@ List<MathExercise> _x7meanChanges() {
         'x7mc${i + 1}',
         Strand.data,
         t,
-        'The mean of $a and $b is ${fmtNum(oldMean)}. A new value of $added joins the set. What is the mean of the three values?',
+        'The mean of $a and $b is ${fmtNum(oldMean)}. A new value of $added joins the set. What is the mean of the three values? Round your answer to two decimal places.',
         v,
         [
           'The total of the first two values is $a + $b = ${a + b}.',
           'Add the new value: ${a + b} + $added = ${a + b + added}.',
-          'Divide by 3 values: ${a + b + added} ÷ 3 = ${fmtNum(v)}.',
+          'Divide by 3 values: ${a + b + added} ÷ 3 ${(a + b + added) % 3 == 0 ? '=' : '≈'} ${fmtNum(v)}.',
         ],
         'Add all the values, then divide by how many there are.',
       ),
@@ -1810,7 +1821,7 @@ List<MathExercise> _x7rationalOrder() {
         'x7ro${i + 1}',
         Strand.number,
         t,
-        'Which is the greatest? ${texts.join(', ')} Give your answer as a decimal.',
+        'Which is the greatest? ${texts.join(', ')} Give your answer as a decimal to two decimal places.',
         vals[best],
         ansDec,
         [
@@ -2432,12 +2443,12 @@ List<MathExercise> _x7fracDecPct() {
         'x7fd${i + 5}',
         Strand.number,
         t,
-        'Write ${fmtNum(dec)} as a fraction in lowest terms, knowing it is the same as ${fmtNum(pct.toDouble())}%.',
+        'Write ${_decText(dec)} as a fraction in lowest terms, knowing it is the same as ${fmtNum(pct.toDouble())}%.',
         dec,
         ans,
         [
-          '${(dec * 100).round()}/100',
-          '${(dec * 1000).round()}/1000',
+          '${(dec * 100).round() + 10}/100',
+          '${(dec * 1000).round()}/100',
           fracStr((dec * 100).round() + 5, 100),
         ],
         [

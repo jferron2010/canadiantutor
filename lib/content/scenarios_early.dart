@@ -2201,7 +2201,7 @@ final List<ScenarioSet> earlyScenarios = [
             'An orange is cut into 2 equal parts. Mom eats both parts. What fraction of the orange does Mom eat?',
         answerValue: 2 / 2,
         answerText: fracStr(2, 2),
-        options: strOptions(fracStr(2, 2), ['1/2', '2/4', '1/4'], 'scn_early_g2_029'),
+        options: strOptions(fracStr(2, 2), ['1/2', '3/4', '1/4'], 'scn_early_g2_029'),
         steps: [
           'The orange has 2 equal parts in all.',
           'Mom eats 2 of the 2 parts, which is the whole orange.',
@@ -4298,7 +4298,7 @@ final List<ScenarioSet> earlyScenarios = [
         answerValue: 2 / 6,
         answerText: fracStr(2, 6),
         options:
-            strOptions(fracStr(2, 6), ['1/2', '2/4', '1/6'], 'scn_early_g3_056'),
+            strOptions(fracStr(2, 6), ['1/2', '1/4', '1/6'], 'scn_early_g3_056'),
         steps: [
           'Count all the counters: 2 + 4 = 6.',
           'Two of the 6 counters are red, and 2/6 simplifies to ${fracStr(2, 6)}.',

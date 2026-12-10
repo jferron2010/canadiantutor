@@ -32,9 +32,15 @@ import 'grade8_more.dart';
 import 'grade9.dart';
 import 'grade9_more.dart';
 import 'grade_fills.dart';
+import 'diverse_a.dart';
+import 'diverse_b.dart';
+import 'diverse_c.dart';
 import 'lessons.dart';
 import 'scenarios.dart';
 import 'videos.dart';
+import 'word_extra_a.dart';
+import 'word_extra_b.dart';
+import 'word_extra_c.dart';
 import 'word_problems.dart';
 
 /// Ontario exercises only: every grade, drills and word
@@ -78,6 +84,12 @@ List<MathExercise> get allExercises => [
       ...grade11FillDrills,
       ...grade12FillDrills,
       ...wordProblems,
+      ...diverseADrills,
+      ...diverseBDrills,
+      ...diverseCDrills,
+      ...wordProblemsExtraA,
+      ...wordProblemsExtraB,
+      ...wordProblemsExtraC,
     ];
 
 /// Every exercise in every shipped pack, for id lookups when

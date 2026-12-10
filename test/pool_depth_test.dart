@@ -11,9 +11,13 @@
 //    (questionNameKey): two questions that differ only by a
 //    name, or by a single word around the same numbers,
 //    count as one question, not two.
-// 2. The pool uses at least 3 distinct question shapes,
-//    measured by skeleton (numbers and names blanked), so a
-//    pool cannot be one template with swapped numbers.
+// 2. The pool uses at least 5 distinct question shapes,
+//    measured by skeleton (numbers and names blanked), and
+//    no single shape makes up more than 40 percent of the
+//    pool. The December 2026 audit raised this bar from 3
+//    shapes: pools passed the old gate while one template
+//    still dominated, and children felt the repetition
+//    within a week of daily practice.
 // 3. Simulated standard runs of 10, built with the same
 //    textOf and shapeOf the practice screens pass, never
 //    repeat a question text.
@@ -54,16 +58,34 @@ void main() {
       }
     });
 
-    test('every topic pool uses at least 3 question shapes', () {
+    test('every topic pool uses at least 5 question shapes', () {
       for (final entry in byTopic.entries) {
         if (shapeExemptions.containsKey(entry.key)) continue;
         final shapes =
             entry.value.map((e) => questionSkeleton(e.question)).toSet();
         expect(
           shapes.length,
-          greaterThanOrEqualTo(3),
+          greaterThanOrEqualTo(5),
           reason:
               '${entry.key} uses ${shapes.length} shapes: ${shapes.join(' || ')}',
+        );
+      }
+    });
+
+    test('no single shape exceeds 40 percent of a topic pool', () {
+      for (final entry in byTopic.entries) {
+        if (shapeExemptions.containsKey(entry.key)) continue;
+        final counts = <String, int>{};
+        for (final e in entry.value) {
+          final shape = questionSkeleton(e.question);
+          counts[shape] = (counts[shape] ?? 0) + 1;
+        }
+        final top = counts.values.reduce((a, b) => a > b ? a : b);
+        expect(
+          top / entry.value.length,
+          lessThanOrEqualTo(0.40),
+          reason:
+              '${entry.key} has one shape at $top of ${entry.value.length} questions',
         );
       }
     });

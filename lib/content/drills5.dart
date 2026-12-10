@@ -162,7 +162,7 @@ List<MathExercise> _fracLike() {
       'What is 3/5 $minus 1/5?',
       '2/5',
       0.4,
-      ['2/5', '1/5', '4/5', '2/10'],
+      ['2/5', '1/5', '4/5', '1/10'],
       [
         'When the bottoms match, subtract the tops only.',
         '3 $minus 1 = 2, and the bottom stays 5.',
@@ -184,7 +184,7 @@ List<MathExercise> _fracLike() {
       'What is 5/8 $minus 3/8?',
       '1/4',
       0.25,
-      ['1/4', '2/8', '1/2', '3/8'],
+      ['1/4', '1/8', '1/2', '3/8'],
       [
         'When the bottoms match, subtract the tops only.',
         '5 $minus 3 = 2, so the answer is 2/8.',
@@ -497,7 +497,7 @@ List<MathExercise> _probability() {
       'A bag has 2 green balls and 6 yellow balls. What is the probability of picking a green ball?',
       '1/4',
       0.25,
-      ['1/4', '2/8', '1/3', '3/4'],
+      ['1/4', '1/8', '1/3', '3/4'],
       [
         'There are 2 green balls out of 8 balls in all, so the probability is 2/8.',
         '2/8 simplifies to 1/4.',

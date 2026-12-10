@@ -362,7 +362,7 @@ List<ScenarioSet> _junior7a() {
           'The battery sits at 0.35 of a full charge. What fraction in lowest terms is that?',
           0.35,
           '7/20',
-          strOptions('7/20', ['35/10', '3/5', '7/2'], 'ph4'),
+          strOptions('7/20', ['7/10', '3/5', '7/2'], 'ph4'),
           [
             'Write 0.35 as a fraction: 35/100.',
             'Divide top and bottom by 5: 35/100 = 7/20.',
@@ -811,7 +811,7 @@ List<ScenarioSet> _junior7b() {
           'A soup pot holds 5/6 litre of stock, and half the pot is served at lunch. How many litres are served?',
           5 / 12,
           '5/12',
-          strOptions('5/12', ['5/6', '1/3', '10/12'], 'ck4'),
+          strOptions('5/12', ['5/6', '1/3', '11/12'], 'ck4'),
           [
             'Multiply: 5/6 × 1/2.',
             'Tops: 5 × 1 = 5. Bottoms: 6 × 2 = 12.',
@@ -2681,7 +2681,7 @@ List<ScenarioSet> _junior8() {
           'A bag holds 5/6 cup of nuts and 1/2 cup is poured into a bowl. How much is left in the bag?',
           1 / 3,
           '1/3',
-          strOptions('1/3', ['2/3', '1/6', '4/6'], 'tm2'),
+          strOptions('1/3', ['2/3', '1/6', '5/6'], 'tm2'),
           [
             'Match the bottoms: 1/2 = 3/6.',
             'Subtract: 5/6 $minus 3/6 = 2/6.',

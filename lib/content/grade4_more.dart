@@ -101,6 +101,12 @@ MathExercise _moneyDrill(
   );
 }
 
+/// Money text that keeps cents when the amount is not a whole
+/// number of dollars, so one dollar and fifty cents shows $1.50.
+String _moneyText(double v) => v == v.truncateToDouble()
+    ? '\$${fmtNum(v)}'
+    : '\$${v.toStringAsFixed(2)}';
+
 MathExercise _fracDrill(
   String id,
   String topic,
@@ -1114,7 +1120,7 @@ List<MathExercise> _xEquiv() {
       'Which fraction in lowest terms is equal to $n/$d?',
       n,
       d,
-      ['$n/$d', fracStr(n + 1, d), fracStr(n, d + 2)],
+      [fracStr(n, d + 4), fracStr(n + 1, d), fracStr(n, d + 2)],
       [
         'Divide the top and the bottom by ${gcd(n, d)}, the biggest number that divides both.',
         '$n ÷ ${gcd(n, d)} = ${n ~/ gcd(n, d)} and $d ÷ ${gcd(n, d)} = ${d ~/ gcd(n, d)}.',
@@ -2655,23 +2661,34 @@ List<MathExercise> _xUnitRates() {
     final costA = bestErrors[i].$2;
     final countB = bestErrors[i].$3;
     final costB = bestErrors[i].$4;
-    final eachA = costA ~/ countA;
-    final eachB = costB ~/ countB;
+    final eachA = costA / countA;
+    final eachB = costB / countB;
     final lower = eachA < eachB ? eachA : eachB;
     final higher = eachA < eachB ? eachB : eachA;
-    out.add(_moneyDrill(
-      'x4ur${i + 7}',
-      Strand.financial,
-      'Unit rates and budgets',
-      'Pack A has $countA items for \$$costA. Pack B has $countB items for \$$costB. Sam said the lower cost for one item is \$$higher. What is the lower cost for one item really?',
-      lower.toDouble(),
-      [
-        'Pack A costs \$$costA ÷ $countA = \$$eachA for one item.',
-        'Pack B costs \$$costB ÷ $countB = \$$eachB for one item.',
-        'The lower cost for one item really is \$$lower.',
-      ],
-      'Find the cost of one item in each pack.',
-    ));
+    final ansText = _moneyText(lower);
+    out.add(
+      drill(
+        id: 'x4ur${i + 7}',
+        grade: GradeLevel.four,
+        strand: Strand.financial,
+        topic: 'Unit rates and budgets',
+        question:
+            'Pack A has $countA items for \$$costA. Pack B has $countB items for \$$costB. Sam said the lower cost for one item is ${_moneyText(higher)}. What is the lower cost for one item really?',
+        answerValue: lower,
+        answerText: ansText,
+        options: strOptions(ansText, [
+          _moneyText(lower + 1),
+          _moneyText(lower - 1),
+          _moneyText(lower + 5),
+        ], 'x4ur${i + 7}'),
+        steps: [
+          'Pack A costs \$$costA ÷ $countA = ${_moneyText(eachA)} for one item.',
+          'Pack B costs \$$costB ÷ $countB = ${_moneyText(eachB)} for one item.',
+          'The lower cost for one item really is ${_moneyText(lower)}.',
+        ],
+        hint: 'Find the cost of one item in each pack.',
+      ),
+    );
   }
   const budgetStories = [('Maya', 80, 35, 28), ('Liam', 120, 47, 39)];
   for (var i = 0; i < budgetStories.length; i++) {

@@ -607,8 +607,8 @@ List<MathExercise> _circleGraphsMore() {
         'A circle graph is based on $total people. One group has $count people. What is the angle of that group sector, in degrees?',
         angle,
         [
-          'The group is the fraction $count/$total of the circle.',
-          'Multiply by 360 degrees: ${_n(count / total)} × 360 = ${_n(angle)}.',
+          'The group is the fraction $count/$total of the circle, which simplifies to ${fracStr(count, total)}.',
+          'Multiply by 360 degrees: ${fracStr(count, total)} × 360 = ${_n(angle)}.',
           'The angle is ${_n(angle)} degrees.',
         ],
         'Find the fraction of the whole, then take that fraction of 360.',
@@ -688,11 +688,11 @@ List<MathExercise> _meanMedianModeMore() {
         'x8mmm${missingMean.length + i + 1}',
         Strand.data,
         topic,
-        'Data set: ${data.join(', ')}. The value $extra is added to the set. What is the mean of the new set?',
+        'Data set: ${data.join(', ')}. The value $extra is added to the set. What is the mean of the new set? Round your answer to two decimal places.',
         answer,
         [
           'Add all the values including the new one: ${data.join(' + ')} + $extra = $sum.',
-          'There are now $count values: $sum ÷ $count = ${_n(answer)}.',
+          'There are now $count values: $sum ÷ $count ${sum % count == 0 ? '=' : '≈'} ${_n(answer)}.',
           'The new mean is ${_n(answer)}.',
         ],
         'Add the new value into the total and count it as well.',
@@ -1030,11 +1030,11 @@ List<MathExercise> _scatterMore() {
   final gymMean = gymTotal / gym.length;
   out.add(
     makeGym(
-      'Using the same push up scatter plot data: $gymText. What is the mean number of push ups per week?',
+      'Using the same push up scatter plot data: $gymText. What is the mean number of push ups per week? Round your answer to two decimal places.',
       gymMean,
       [
         'The total is $gymTotal over ${gym.length} weeks.',
-        'Divide: $gymTotal ÷ ${gym.length} = ${_n(gymMean)}.',
+        'Divide: $gymTotal ÷ ${gym.length} ≈ ${_n(gymMean)}.',
         'The mean is ${_n(gymMean)} push ups per week.',
       ],
       'Divide the total by the number of weeks.',

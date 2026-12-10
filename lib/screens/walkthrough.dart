@@ -98,34 +98,39 @@ class _WalkthroughDialogState extends State<_WalkthroughDialog> {
     final last = _step >= widget.steps.length - 1;
     return AlertDialog(
       title: Text('$walkthroughTitle: ${widget.topic}'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            walkthroughStepCount(_step + 1, widget.steps.length),
-            style: const TextStyle(
-              color: GamePalette.neonCyan,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
-          MeterBar(
-            fraction: (_step + 1) / widget.steps.length,
-            color: GamePalette.neonCyan,
-          ),
-          const SizedBox(height: 16),
-          GameCard(
-            child: Text(
-              widget.steps[_step],
-              style: const TextStyle(
-                color: GamePalette.textPrimary,
-                fontSize: 17,
-                height: 1.4,
+      content: SizedBox(
+        width: double.maxFinite,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                walkthroughStepCount(_step + 1, widget.steps.length),
+                style: const TextStyle(
+                  color: GamePalette.neonCyan,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
-            ),
+              const SizedBox(height: 8),
+              MeterBar(
+                fraction: (_step + 1) / widget.steps.length,
+                color: GamePalette.neonCyan,
+              ),
+              const SizedBox(height: 16),
+              GameCard(
+                child: Text(
+                  widget.steps[_step],
+                  style: const TextStyle(
+                    color: GamePalette.textPrimary,
+                    fontSize: 17,
+                    height: 1.4,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
       actions: [
         if (!last)

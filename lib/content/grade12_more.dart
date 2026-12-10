@@ -1383,12 +1383,13 @@ List<MathExercise> _probCountingMore() {
   // Two chosen together shape, counted with combinations.
   for (final (fav, total) in [(3, 6), (4, 6), (5, 10)]) {
     final ans = _nCr(fav, 2) / _nCr(total, 2);
+    final exact = (ans * 100).round() / 100 == ans;
     out.add(make(
-      'A bag holds $total counters and $fav of them are red. Two counters are drawn at once. What is the probability both are red, as a decimal?',
+      'A bag holds $total counters and $fav of them are red. Two counters are drawn at once. What is the probability both are red, as a decimal? Round your answer to two decimal places.',
       ans,
       [
         'Count pairs: red pairs = $fav C 2 = ${_f(_nCr(fav, 2))} and all pairs = $total C 2 = ${_f(_nCr(total, 2))}.',
-        'P(both red) = ${_f(_nCr(fav, 2))} ÷ ${_f(_nCr(total, 2))} = ${_f(ans)}.',
+        'P(both red) = ${_f(_nCr(fav, 2))} ÷ ${_f(_nCr(total, 2))} ${exact ? '=' : '≈'} ${_f(ans)}.',
         'The probability is ${_f(ans)}.',
       ],
       'Count favourable pairs and total pairs.',
@@ -1451,7 +1452,7 @@ List<MathExercise> _sinkingMore() {
           : '$thing of \$${_f(amount)} is repaid over $periods periods at ${_f(r * 100)} percent per period. Using PMT = PV × i(1 + i)^n ÷ ((1 + i)^n $minus 1), what is the payment each period, to two decimal places, in dollars?',
       ans,
       [
-        'Here (1 + i)^n = ${_f4(g)}.',
+        'Here (1 + i)^n ≈ ${_f4(g)}.',
         sinking
             ? 'PMT = ${_f(amount)} × ${_f4(r)} ÷ ${_f4(g - 1)}.'
             : 'PMT = ${_f(amount)} × ${_f4(r)} × ${_f4(g)} ÷ ${_f4(g - 1)}.',
@@ -1469,7 +1470,7 @@ List<MathExercise> _sinkingMore() {
       ans,
       [
         'The payment each period is \$${_f(pmt)}.',
-        'Total repaid = ${_f(pmt)} × $periods = ${_f(ans)}.',
+        'Total repaid ≈ ${_f(pmt)} × $periods ≈ ${_f(ans)}.',
         'The total repaid is \$${_f(ans)}.',
       ],
       'Find one payment, then multiply by the number of periods.',
@@ -1484,8 +1485,8 @@ List<MathExercise> _sinkingMore() {
       'A loan of \$${_f(amount)} is repaid over $periods periods at ${_f(r * 100)} percent per period, with payment PMT = PV × i(1 + i)^n ÷ ((1 + i)^n $minus 1) each period. How much interest is paid in total, to two decimal places, in dollars?',
       ans,
       [
-        'The payment each period is \$${_f(pmt)}, so the total repaid is ${_f(pmt)} × $periods = ${_f(total)}.',
-        'Interest = ${_f(total)} $minus ${_f(amount)} = ${_f(ans)}.',
+        'The payment each period is \$${_f(pmt)}, so the total repaid is about ${_f(pmt)} × $periods ≈ ${_f(total)}.',
+        'Interest = ${_f(total)} $minus ${_f(amount)} ≈ ${_f(ans)}.',
         'The interest paid is \$${_f(ans)}.',
       ],
       'Interest is the total repaid minus the amount borrowed.',
@@ -1499,8 +1500,8 @@ List<MathExercise> _sinkingMore() {
       'A sinking fund takes payments of \$${_f(pmt)} each period for $periods periods at ${_f(r * 100)} percent per period. Using FV = PMT × ((1 + i)^n $minus 1) ÷ i, what does the fund reach, to two decimal places, in dollars?',
       ans,
       [
-        'Here (1 + i)^n = ${_f4(g)}.',
-        'FV = ${_f(pmt)} × ${_f4(g - 1)} ÷ ${_f4(r)} = ${_f(ans)}.',
+        'Here (1 + i)^n ≈ ${_f4(g)}.',
+        'FV = ${_f(pmt)} × ${_f4(g - 1)} ÷ ${_f4(r)} ≈ ${_f(ans)}.',
         'The fund reaches \$${_f(ans)}.',
       ],
       'Use the formula exactly as given.',
@@ -1546,15 +1547,37 @@ List<MathExercise> _powersMore() {
       value /= 10;
     }
     final ans = value;
-    out.add(make(
+    final base = make(
       'Write ${_f(coef)} × 10^($minus$power) as a standard number.',
       ans,
       [
         'A negative power of 10 moves the decimal point $power places to the left.',
-        'The number is ${_f(ans)}.',
+        'The number is ${_f4(ans)}.',
       ],
       'A negative power of 10 makes the number smaller.',
-    ));
+    );
+    // Small values need up to four decimal places, which the
+    // shared two decimal formatter cannot show, so the answer
+    // text and options are rebuilt with the four decimal one.
+    out.add(
+      MathExercise(
+        id: base.id,
+        grade: base.grade,
+        strand: base.strand,
+        kind: base.kind,
+        topic: base.topic,
+        question: base.question,
+        options: strOptions(_f4(ans), [
+          _f4(ans * 10),
+          _f4(ans / 10),
+          _f4(ans + 0.1),
+        ], base.id),
+        answer: _f4(ans),
+        answerValue: ans,
+        steps: base.steps,
+        hint: base.hint,
+      ),
+    );
   }
   // Missing coefficient shape: standard number back to scientific form.
   for (final (coef, power) in [(4.5, 4), (7.2, 3), (1.25, 5)]) {
@@ -1982,7 +2005,7 @@ List<MathExercise> _vectorsMore() {
     final sy = y1 + y2;
     final ans = sqrt((sx * sx + sy * sy).toDouble());
     out.add(make(
-      'Vectors (${_si(x1)}, ${_si(y1)}) and (${_si(x2)}, ${_si(y2)}) are added. What is the magnitude of the resultant?',
+      'Vectors (${_si(x1)}, ${_si(y1)}) and (${_si(x2)}, ${_si(y2)}) are added. What is the magnitude of the resultant? Round your answer to two decimal places.',
       ans,
       [
         'Add the components: (${_si(sx)}, ${_si(sy)}).',

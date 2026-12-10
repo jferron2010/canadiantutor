@@ -1808,7 +1808,7 @@ List<MathExercise> _rationalOrderMore() {
       'Write 30% as a fraction in lowest terms.',
       '3/10',
       0.3,
-      ['3/10', '30/100', '1/3', '3/5'],
+      ['3/10', '40/100', '1/3', '3/5'],
       [
         'Percent means out of 100, so 30% = 30/100.',
         'Divide the top and bottom by 10.',
@@ -2115,7 +2115,7 @@ List<MathExercise> _probEventsMore() {
       'A coin is flipped four times. What is the probability of four heads?',
       '1/16',
       1 / 16,
-      ['1/16', '1/8', '1/4', '4/16'],
+      ['1/16', '1/8', '1/4', '3/16'],
       [
         'Each flip has a probability of 1/2 for heads.',
         'The flips are independent, so multiply.',

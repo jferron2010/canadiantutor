@@ -475,12 +475,19 @@ void main() {
     await _pumpHome(tester);
     await _tapTile(tester, 'Word Problems');
 
-    // First Grade 5 word problem: Maya has 322 stickers left.
-    await tester.enterText(find.byKey(const Key('answerField')), '322');
+    // The December 2026 audit fix deepened every word problem
+    // topic to at least 10 questions, so the run shuffles a
+    // pool instead of repeating one question. Read whichever
+    // problem is on screen and answer that one.
+    final e = _currentExercise(tester, wordProblemsFor(GradeLevel.five));
+    await tester.enterText(
+      find.byKey(const Key('answerField')),
+      fmtNum(e.answerValue),
+    );
     await tester.pump();
     await _tapVisible(tester, find.text('Check'));
     expect(find.textContaining('Correct!'), findsOneWidget);
-    expect(find.textContaining('Maya has 322 stickers left.'), findsOneWidget);
+    expect(find.textContaining(e.steps.last), findsOneWidget);
   });
 
   testWidgets('word problem gives one retry, then shows the answer', (
@@ -489,20 +496,27 @@ void main() {
     await _pumpHome(tester);
     await _tapTile(tester, 'Word Problems');
 
-    await tester.enterText(find.byKey(const Key('answerField')), '300');
+    final e = _currentExercise(tester, wordProblemsFor(GradeLevel.five));
+    await tester.enterText(
+      find.byKey(const Key('answerField')),
+      fmtNum(e.answerValue + 100),
+    );
     await tester.pump();
     await _tapVisible(tester, find.text('Check'));
     expect(
       find.textContaining('Not quite. Check your working and try again.'),
       findsOneWidget,
     );
-    expect(find.textContaining('The answer is 322.'), findsNothing);
+    expect(find.textContaining('The answer is ${e.answer}.'), findsNothing);
 
-    await tester.enterText(find.byKey(const Key('answerField')), '310');
+    await tester.enterText(
+      find.byKey(const Key('answerField')),
+      fmtNum(e.answerValue + 200),
+    );
     await tester.pump();
     await _tapVisible(tester, find.text('Check'));
     expect(find.textContaining('Not quite.'), findsOneWidget);
-    expect(find.textContaining('The answer is 322.'), findsOneWidget);
+    expect(find.textContaining('The answer is ${e.answer}.'), findsOneWidget);
   });
 
   testWidgets('long division shows the r key and accepts remainder answers', (

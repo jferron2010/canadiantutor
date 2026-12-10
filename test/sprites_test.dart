@@ -449,9 +449,9 @@ void main() {
         Strand.number,
         'Multiplication facts',
       );
-      expect(drills.length, 22);
+      expect(drills.length, 30);
       final almost = compute(
-        correctIds: drills.take(21).map((e) => e.id).toSet(),
+        correctIds: drills.take(29).map((e) => e.id).toSet(),
       );
       expect(almost.masteredTopics, 0);
       final full = compute(correctIds: drills.map((e) => e.id).toSet());

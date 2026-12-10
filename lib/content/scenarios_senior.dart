@@ -1536,7 +1536,7 @@ ScenarioSet _g11Annuities() {
       ans,
       [
         'Future value = PMT × ((1 + i)^n $minus 1) ÷ i.',
-        '= ${_f(pmt)} × (${_f4(pow(1 + i, n))} $minus 1) ÷ ${_f4(i)} = ${_f(pmt)} × ${_f4((pow(1 + i, n) - 1) / i)}.',
+        '= ${_f(pmt)} × (${_f4(pow(1 + i, n))} $minus 1) ÷ ${_f4(i)} ≈ ${_f(pmt)} × ${_f4((pow(1 + i, n) - 1) / i)}.',
         'The future value is ${_f(ans)} dollars.',
       ],
       'Each deposit grows for the periods that remain after it lands.',
@@ -1862,7 +1862,7 @@ ScenarioSet _g12LogEval() {
     final ans = (log(value.toDouble()) / log(base.toDouble())).roundToDouble();
     return _wp(
       GradeLevel.twelve, Strand.algebra, topic,
-      'A photo app doubles image detail each step. On the $label image, the detail count is $value, written as a power of $base. What is log base $base of $value?',
+      'A photo app multiplies image detail by $base at each step. On the $label image, the detail count is $value, written as a power of $base. What is log base $base of $value?',
       ans,
       [
         'Log base $base asks: $base raised to what power gives $value?',
@@ -1874,8 +1874,8 @@ ScenarioSet _g12LogEval() {
   }
 
   return _set(
-    GradeLevel.twelve, Strand.algebra, topic, 'Photo Detail Doubling',
-    'A photo app doubles the detail in an image at each enhancement step. Logarithms answer the backwards question: given the final detail count, how many doubling steps produced it?',
+    GradeLevel.twelve, Strand.algebra, topic, 'Photo Detail Growth',
+    'A photo app sharpens an image in steps, and each mode multiplies the detail count by a fixed factor: one mode doubles it, another triples it, and others multiply it by 5 or by 10. Logarithms answer the backwards question: given the final detail count, how many steps of that factor produced it?',
     [q(2, 5, 'first'), q(3, 3, 'second'), q(10, 4, 'third'), q(5, 2, 'fourth'), q(2, 7, 'fifth')],
   );
 }
@@ -2213,7 +2213,7 @@ ScenarioSet _g12MeanSd() {
     final ans = askSd ? sd : mean;
     return _wp(
       GradeLevel.twelve, Strand.data, topic,
-      'A running club records the $label run times in minutes as ${set.join(', ')}. What is the ${askSd ? 'standard deviation' : 'mean'} of the times?',
+      'A running club records the $label run times in minutes as ${set.join(', ')}. What is the ${askSd ? 'standard deviation' : 'mean'} of the times?${askSd && (sd * 100).round() / 100 != sd ? ' Give your answer to two decimal places.' : ''}',
       ans,
       askSd
           ? [

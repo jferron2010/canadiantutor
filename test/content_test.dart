@@ -47,7 +47,8 @@ void main() {
         expect(
           e.steps.last.contains(e.answer),
           isTrue,
-          reason: '${e.id}: last step "${e.steps.last}" does not state "${e.answer}"',
+          reason:
+              '${e.id}: last step "${e.steps.last}" does not state "${e.answer}"',
         );
         expect(e.hint, isNotEmpty, reason: e.id);
       }
@@ -71,18 +72,18 @@ void main() {
     // Counts updated for the pool depth fix: the ported grades
     // were deepened to at least 20 unique drills per topic, so
     // the v1.6.0 totals no longer apply. These are the verified
-    // totals after that fix.
+    // totals after that fix, updated again for the December
+    // 2026 audit fix pass, which added new question shapes to
+    // the below standard topics in these grades.
     test('ported grades keep their exact drill counts', () {
       const drillCounts = {
-        GradeLevel.five: 797,
-        GradeLevel.six: 985,
-        GradeLevel.seven: 887,
+        GradeLevel.five: 837,
+        GradeLevel.six: 1200,
+        GradeLevel.seven: 999,
       };
       for (final entry in drillCounts.entries) {
         expect(
-          allExercises
-              .where((e) => e.grade == entry.key && e.isDrill)
-              .length,
+          allExercises.where((e) => e.grade == entry.key && e.isDrill).length,
           entry.value,
           reason: entry.key.label,
         );
@@ -91,8 +92,9 @@ void main() {
 
     test('every grade 1 to 12 has real coverage', () {
       for (final grade in GradeLevel.values) {
-        final drills =
-            allExercises.where((e) => e.grade == grade && e.isDrill).length;
+        final drills = allExercises
+            .where((e) => e.grade == grade && e.isDrill)
+            .length;
         final problems = wordProblemsFor(grade).length;
         expect(drills, greaterThanOrEqualTo(100), reason: grade.label);
         expect(problems, greaterThanOrEqualTo(8), reason: grade.label);
@@ -134,16 +136,14 @@ void main() {
       );
       expect(drills, isNotEmpty);
       // The Ontario pool never contains Alberta ids.
-      expect(
-        allExercises.where((e) => e.id.startsWith('ab')),
-        isEmpty,
-      );
+      expect(allExercises.where((e) => e.id.startsWith('ab')), isEmpty);
     });
 
     test('every topic has at least 8 drills', () {
       final counts = <String, int>{};
-      for (final e in allExercises.where((e) =>
-          e.isDrill && e.grade.number >= 5 && e.grade.number <= 7)) {
+      for (final e in allExercises.where(
+        (e) => e.isDrill && e.grade.number >= 5 && e.grade.number <= 7,
+      )) {
         final key = '${e.grade.label} ${e.topic}';
         counts[key] = (counts[key] ?? 0) + 1;
       }
@@ -153,43 +153,47 @@ void main() {
       }
     });
 
-    test('multiplication, division, and fraction topics have at least 12 drills', () {
-      const twelvePlus = {
-        'Multiplication facts',
-        'Division facts',
-        'Fractions with like denominators',
-        'Fractions with unlike denominators',
-        'Multiplying 2 digit numbers',
-        'Multiplying 3 digit numbers',
-        'Multiplying 4 digit numbers',
-        'Dividing 3 digit numbers',
-        'Long division',
-        'Multiplying and dividing by unit fractions',
-        'Equivalent fractions',
-        'Comparing fractions',
-        'Fractions of a set',
-        'Multiplying fractions by a whole number',
-        'Fraction of a whole number',
-        'Dividing by a fraction',
-        'Multiplying fractions',
-        'Dividing fractions',
-      };
-      final counts = <String, int>{};
-      for (final e in allExercises.where((e) =>
-          e.isDrill && e.grade.number >= 5 && e.grade.number <= 7)) {
-        final key = '${e.grade.label} ${e.topic}';
-        counts[key] = (counts[key] ?? 0) + 1;
-      }
-      var found = 0;
-      for (final entry in counts.entries) {
-        final topic = entry.key.split(' ').skip(2).join(' ');
-        if (twelvePlus.contains(topic)) {
-          found++;
-          expect(entry.value, greaterThanOrEqualTo(12), reason: entry.key);
+    test(
+      'multiplication, division, and fraction topics have at least 12 drills',
+      () {
+        const twelvePlus = {
+          'Multiplication facts',
+          'Division facts',
+          'Fractions with like denominators',
+          'Fractions with unlike denominators',
+          'Multiplying 2 digit numbers',
+          'Multiplying 3 digit numbers',
+          'Multiplying 4 digit numbers',
+          'Dividing 3 digit numbers',
+          'Long division',
+          'Multiplying and dividing by unit fractions',
+          'Equivalent fractions',
+          'Comparing fractions',
+          'Fractions of a set',
+          'Multiplying fractions by a whole number',
+          'Fraction of a whole number',
+          'Dividing by a fraction',
+          'Multiplying fractions',
+          'Dividing fractions',
+        };
+        final counts = <String, int>{};
+        for (final e in allExercises.where(
+          (e) => e.isDrill && e.grade.number >= 5 && e.grade.number <= 7,
+        )) {
+          final key = '${e.grade.label} ${e.topic}';
+          counts[key] = (counts[key] ?? 0) + 1;
         }
-      }
-      expect(found, greaterThan(0));
-    });
+        var found = 0;
+        for (final entry in counts.entries) {
+          final topic = entry.key.split(' ').skip(2).join(' ');
+          if (twelvePlus.contains(topic)) {
+            found++;
+            expect(entry.value, greaterThanOrEqualTo(12), reason: entry.key);
+          }
+        }
+        expect(found, greaterThan(0));
+      },
+    );
 
     test('every grade and strand has at least 8 drills', () {
       for (final grade in GradeLevel.values) {
@@ -204,7 +208,7 @@ void main() {
     });
 
     test('total exercise count', () {
-      expect(allExercises.length, 6933);
+      expect(allExercises.length, 8134);
     });
   });
 
@@ -232,7 +236,11 @@ void main() {
     test('every lesson has a plain explanation and a worked example', () {
       for (final lesson in allLessons) {
         expect(lesson.explanation.trim(), isNotEmpty, reason: lesson.topic);
-        expect(lesson.explanation.length, greaterThan(40), reason: lesson.topic);
+        expect(
+          lesson.explanation.length,
+          greaterThan(40),
+          reason: lesson.topic,
+        );
         final example = lessonExample(lesson);
         expect(example.isDrill, isTrue, reason: lesson.topic);
         expect(example.grade, lesson.grade, reason: lesson.topic);
@@ -256,14 +264,15 @@ void main() {
     }
 
     (int, int) operandsOf(MathExercise e) {
-      final match = RegExp(r'What is (\d+) [×÷] (\d+)\?').firstMatch(e.question);
+      final match = RegExp(r'What is (\d+) [×÷] (\d+)\?')
+          .firstMatch(e.question);
       expect(match, isNotNull, reason: e.id);
       return (int.parse(match!.group(1)!), int.parse(match.group(2)!));
     }
 
     test('multiplying 3 digit numbers recomputes and stays in range', () {
       final allDrills = drillsOf(GradeLevel.six, 'Multiplying 3 digit numbers');
-      expect(allDrills.length, 24);
+      expect(allDrills.length, 40);
       // The pool depth fix added story, missing factor, and error
       // spotting forms; the recompute checks below cover the
       // original direct form only.
@@ -292,8 +301,11 @@ void main() {
     });
 
     test('multiplying 4 digit numbers recomputes and stays in range', () {
-      final allDrills = drillsOf(GradeLevel.seven, 'Multiplying 4 digit numbers');
-      expect(allDrills.length, 24);
+      final allDrills = drillsOf(
+        GradeLevel.seven,
+        'Multiplying 4 digit numbers',
+      );
+      expect(allDrills.length, 41);
       // The pool depth fix added story, missing factor, and error
       // spotting forms; the recompute checks below cover the
       // original direct form only.
@@ -320,15 +332,12 @@ void main() {
       expect(fourByTwo, greaterThanOrEqualTo(6));
       expect(fourByThree, greaterThanOrEqualTo(6));
       // Justin's example size is in the topic.
-      expect(
-        drills.any((e) => e.question == 'What is 3176 × 249?'),
-        isTrue,
-      );
+      expect(drills.any((e) => e.question == 'What is 3176 × 249?'), isTrue);
     });
 
     test('long division recomputes quotients and remainders', () {
       final allDrills = drillsOf(GradeLevel.six, 'Long division');
-      expect(allDrills.length, 24);
+      expect(allDrills.length, 40);
       // The pool depth fix added story, missing dividend, and
       // error spotting forms; the recompute checks below cover
       // the original direct form only.
@@ -367,10 +376,7 @@ void main() {
       expect(exact, greaterThan(0));
       expect(withRemainder, greaterThan(0));
       // Justin's example size is in the topic.
-      expect(
-        drills.any((e) => e.question == 'What is 8355 ÷ 68?'),
-        isTrue,
-      );
+      expect(drills.any((e) => e.question == 'What is 8355 ÷ 68?'), isTrue);
     });
 
     test('new topics have lessons with big number examples', () {

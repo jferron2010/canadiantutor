@@ -1329,6 +1329,12 @@ List<String> _moneyOptions(double answer, List<double> deltas, String id) {
   ], id);
 }
 
+/// Money text that keeps cents when the amount is not a whole
+/// number of dollars, so one dollar and fifty cents shows $1.50.
+String _moneyText(double v) => v == v.truncateToDouble()
+    ? '\$${fmtNum(v)}'
+    : '\$${v.toStringAsFixed(2)}';
+
 List<MathExercise> _money() {
   final out = <MathExercise>[];
   // Amounts are stored in cents, so 1250 means 12 dollars and 50 cents.
@@ -1444,8 +1450,8 @@ List<MathExercise> _unitRatesBudgets() {
     final costA = best[i].$2;
     final countB = best[i].$3;
     final costB = best[i].$4;
-    final eachA = costA ~/ countA;
-    final eachB = costB ~/ countB;
+    final eachA = costA / countA;
+    final eachB = costB / countB;
     final lower = eachA < eachB ? eachA : eachB;
     out.add(
       drill(
@@ -1455,13 +1461,17 @@ List<MathExercise> _unitRatesBudgets() {
         topic: 'Unit rates and budgets',
         question:
             'Pack A has $countA items for \$$costA. Pack B has $countB items for \$$costB. What is the lower cost for one item?',
-        answerValue: lower.toDouble(),
-        answerText: '\$$lower',
-        options: _moneyOptions(lower.toDouble(), [1, 2, 3], 'g4best${i + 1}'),
+        answerValue: lower,
+        answerText: _moneyText(lower),
+        options: strOptions(_moneyText(lower), [
+          _moneyText(lower + 1),
+          _moneyText(lower + 2),
+          _moneyText(lower + 3),
+        ], 'g4best${i + 1}'),
         steps: [
-          'Pack A costs \$$costA ÷ $countA = \$$eachA for one item.',
-          'Pack B costs \$$costB ÷ $countB = \$$eachB for one item.',
-          'The lower cost for one item is \$$lower.',
+          'Pack A costs \$$costA ÷ $countA = ${_moneyText(eachA)} for one item.',
+          'Pack B costs \$$costB ÷ $countB = ${_moneyText(eachB)} for one item.',
+          'The lower cost for one item is ${_moneyText(lower)}.',
         ],
         hint: 'Find the cost of one item in each pack.',
       ),

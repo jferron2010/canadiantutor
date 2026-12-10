@@ -352,34 +352,34 @@ final List<Lesson> fillLessons = [
     strand: Strand.number,
     topic: 'Powers and square roots',
     explanation:
-        'A power multiplies a base by itself a set number of times, and a square root undoes a square. Knowing the common squares up to 20 by 20 makes roots fast to spot.',
+        'A power multiplies a base by itself a set number of times, and a square root undoes a square. Knowing the common squares up to 20 by 20 makes roots fast to spot. For example, 4 cubed means 4 times 4 times 4, which is 64, and the square root of 144 is 12 because 12 times 12 equals 144. Estimating helps too: the square root of 50 sits between 7 and 8, because 49 and 64 are the neighbouring squares. Watch out: a square root symbol asks for the positive root, even though negative 12 also squares to 144.',
   ),
   const Lesson(
     grade: GradeLevel.ten,
     strand: Strand.data,
     topic: 'Measures of central tendency',
     explanation:
-        'The mean adds every value and divides by the count. The median is the middle value once the data is sorted. Each one describes the centre of a data set in a different way.',
+        'The mean adds every value and divides by the count. The median is the middle value once the data is sorted. Each one describes the centre of a data set in a different way. For example, the data 4, 8, 6, 10, 7 has a total of 35, so the mean is 35 divided by 5 equals 7, and sorted as 4, 6, 7, 8, 10 the median is also 7. The mode is the most frequent value, and a set can have one mode, several modes, or none. Watch out: sort the data before choosing the median, because the middle of an unsorted list is meaningless.',
   ),
   const Lesson(
     grade: GradeLevel.ten,
     strand: Strand.financial,
     topic: 'Simple interest and saving',
     explanation:
-        'Simple interest pays a fixed percent of the starting amount each year. Interest equals principal times rate times time, and the final balance adds the interest back to the principal.',
+        'Simple interest pays a fixed percent of the starting amount each year. Interest equals principal times rate times time, and the final balance adds the interest back to the principal. For example, 500 dollars at 4 percent a year for 3 years earns 500 times 0.04 times 3 equals 60 dollars of interest, so the final balance is 560 dollars. The interest is the same 20 dollars every year, because it is always calculated on the original 500 dollars. Watch out: convert the percent to a decimal before multiplying, since 4 percent is 0.04, not 4.',
   ),
   const Lesson(
     grade: GradeLevel.eleven,
     strand: Strand.data,
     topic: 'One variable data analysis',
     explanation:
-        'One variable data is described with the mean, median, mode, and range. The mean and median locate the centre, the mode names the most common value, and the range measures the spread.',
+        'One variable data is described with the mean, median, mode, and range. The mean and median locate the centre, the mode names the most common value, and the range measures the spread. For example, the data 6, 9, 12, 15, 18 has a total of 60, so the mean is 60 divided by 5 equals 12, the median is also 12, and the range is 18 minus 6 equals 12. With an even number of values, the median is the average of the two middle values instead. Watch out: the range uses only the two extreme values, so one unusual value can make the spread look far bigger than the rest of the data suggests.',
   ),
   const Lesson(
     grade: GradeLevel.twelve,
     strand: Strand.number,
     topic: 'Powers and scientific notation',
     explanation:
-        'Scientific notation writes a number as a decimal between 1 and 10 times a power of ten. A positive power moves the decimal point to the right and makes the number bigger.',
+        'Scientific notation writes a number as a decimal between 1 and 10 times a power of ten. A positive power moves the decimal point to the right and makes the number bigger. For example, 4 times 10 to the power 3 is 4000, because the decimal point in 4 moves three places to the right, and 2.5 times 10 to the power 4 is 25000. Going the other way, 6200 is written as 6.2 times 10 to the power 3. Watch out: the decimal part must stay between 1 and 10, so 62 times 10 to the power 2 describes the same number but is not proper scientific notation.',
   ),
 ];

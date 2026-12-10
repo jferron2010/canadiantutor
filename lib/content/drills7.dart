@@ -108,7 +108,7 @@ List<MathExercise> _fracAddUnlike() {
       'What is 5/6 $minus 1/3?',
       '1/2',
       0.5,
-      ['1/2', '4/6', '1/3', '2/3'],
+      ['1/2', '5/6', '1/3', '2/3'],
       [
         'Find a common bottom. Sixths and thirds both fit in sixths.',
         '1/3 = 2/6, so the question becomes 5/6 $minus 2/6.',
@@ -119,7 +119,7 @@ List<MathExercise> _fracAddUnlike() {
       'What is 7/8 $minus 1/4?',
       '5/8',
       0.625,
-      ['5/8', '6/8', '1/2', '3/4'],
+      ['5/8', '7/8', '1/2', '3/4'],
       [
         'Find a common bottom. Eighths and quarters both fit in eighths.',
         '1/4 = 2/8, so the question becomes 7/8 $minus 2/8.',
@@ -301,7 +301,7 @@ List<MathExercise> _rationalOrder() {
       'Write 80% as a fraction in lowest terms.',
       '4/5',
       0.8,
-      ['4/5', '8/10', '1/5', '80/100'],
+      ['4/5', '9/10', '1/5', '70/100'],
       [
         'Percent means out of 100, so 80% = 80/100.',
         'Divide the top and bottom by 20.',
@@ -586,7 +586,7 @@ List<MathExercise> _probEvents() {
       'Two coins are flipped. What is the probability of two heads?',
       '1/4',
       0.25,
-      ['1/4', '1/2', '1/3', '2/4'],
+      ['1/4', '1/2', '1/3', '3/4'],
       [
         'Each coin has a probability of 1/2 for heads.',
         'The flips are independent, so multiply.',

@@ -179,7 +179,7 @@ List<MathExercise> _fracUnlike() {
       'What is 1/2 + 1/4?',
       '3/4',
       0.75,
-      ['3/4', '2/6', '1/2', '2/4'],
+      ['3/4', '2/6', '1/2', '1/4'],
       [
         'Find a common bottom. Halves and quarters both fit in quarters.',
         '1/2 = 2/4, so the question becomes 2/4 + 1/4.',
@@ -190,7 +190,7 @@ List<MathExercise> _fracUnlike() {
       'What is 1/3 + 1/6?',
       '1/2',
       0.5,
-      ['1/2', '2/9', '1/3', '3/6'],
+      ['1/2', '2/9', '1/3', '5/6'],
       [
         'Find a common bottom. Thirds and sixths both fit in sixths.',
         '1/3 = 2/6, so the question becomes 2/6 + 1/6.',
@@ -201,7 +201,7 @@ List<MathExercise> _fracUnlike() {
       'What is 2/3 $minus 1/6?',
       '1/2',
       0.5,
-      ['1/2', '1/6', '1/3', '3/6'],
+      ['1/2', '1/6', '1/3', '5/6'],
       [
         'Find a common bottom. Thirds and sixths both fit in sixths.',
         '2/3 = 4/6, so the question becomes 4/6 $minus 1/6.',

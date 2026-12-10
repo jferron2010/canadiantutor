@@ -573,14 +573,14 @@ List<String> _xFracSteps(int n, int d, String whole) {
 List<MathExercise> _xFractionsWhole() {
   const leftItems = [
     (3, 1, 'pie', ['1/3', '1/2', '3/4']),
-    (4, 1, 'cake', ['1/2', '1/4', '2/4']),
+    (4, 1, 'cake', ['1/2', '1/4', '1/8']),
     (2, 1, 'pizza', ['1/4', '3/4', '1']),
     (4, 3, 'melon', ['1/2', '3/4', '1']),
   ];
   const shadedItems = [
     (2, 4, 'circle', ['1/4', '3/4', '2/3']),
     (3, 6, 'square', ['1/6', '5/6', '2/6']),
-    (1, 4, 'rectangle', ['1/2', '3/4', '2/4']),
+    (1, 4, 'rectangle', ['1/2', '3/4', '1/8']),
     (5, 8, 'circle', ['3/8', '1/8', '7/8']),
   ];
   const ribbonItems = [
@@ -590,7 +590,7 @@ List<MathExercise> _xFractionsWhole() {
   ];
   const biggerItems = [
     (1, 2, 1, 4, ['1/3', '1/4', '3/4']),
-    (3, 4, 1, 4, ['1/4', '1/2', '2/4']),
+    (3, 4, 1, 4, ['1/4', '1/2', '1/8']),
     (1, 3, 1, 2, ['1/3', '1/4', '3/4']),
   ];
   return [

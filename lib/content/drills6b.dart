@@ -95,11 +95,11 @@ List<MathExercise> _placeValue1m() {
 List<MathExercise> _compareMixed6() {
   const items = [
     (
-      ['−3', '0.5', '1/2', '−1'],
+      ['−3', '0.5', '1/4', '−1'],
       '−3',
       -3.0,
       true,
-      'Turn each one into a decimal: −3, 0.5, 0.5, and −1.',
+      'Turn each one into a decimal: −3, 0.5, 0.25, and −1.',
       'The smallest is −3.',
     ),
     (

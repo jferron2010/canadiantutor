@@ -228,7 +228,7 @@ List<MathExercise> _unitFractions() {
       'What is 4 × 1/3?',
       '1 1/3',
       4 / 3,
-      ['1 1/3', '4/3', '1/3', '3/4'],
+      ['1 1/3', '2/3', '1/3', '3/4'],
       [
         '4 × 1/3 means 4 thirds.',
         '4 thirds is 4/3.',
@@ -250,7 +250,7 @@ List<MathExercise> _unitFractions() {
       'What is 5 × 1/2?',
       '2 1/2',
       2.5,
-      ['2 1/2', '5/2', '1/10', '2/5'],
+      ['2 1/2', '3/2', '1/10', '2/5'],
       [
         '5 × 1/2 means 5 halves.',
         '5 halves is 5/2.',
@@ -261,7 +261,7 @@ List<MathExercise> _unitFractions() {
       'What is 2 × 1/5?',
       '2/5',
       0.4,
-      ['2/5', '2/10', '1/5', '5/2'],
+      ['2/5', '1/10', '1/5', '5/2'],
       [
         '2 × 1/5 means 2 fifths.',
         '2 fifths is 2/5.',
@@ -327,7 +327,7 @@ List<MathExercise> _unitFractions() {
       'What is 2 × 1/3?',
       '2/3',
       2 / 3,
-      ['2/3', '2/6', '1/3', '3/2'],
+      ['2/3', '1/6', '1/3', '3/2'],
       [
         '2 × 1/3 means 2 thirds.',
         '2 thirds is 2/3.',

@@ -785,10 +785,11 @@ List<MathExercise> _parMore() {
   ];
   for (final (m, kind) in standard) {
     final answer = kind == 'parallel' ? m : -1 / m;
+    final eqSign = (answer * 100).round() / 100 == answer ? '=' : '≈';
     out.add(make(
       kind == 'parallel'
           ? 'A line has slope ${_n(m)}. What is the slope of a line parallel to it?'
-          : 'A line has slope ${_n(m)}. What is the slope of a line perpendicular to it?',
+          : 'A line has slope ${_n(m)}. What is the slope of a line perpendicular to it? Round your answer to two decimal places.',
       answer,
       kind == 'parallel'
           ? [
@@ -797,7 +798,7 @@ List<MathExercise> _parMore() {
             ]
           : [
               'Perpendicular slopes multiply to ${_n(-1)}, so the new slope is ${_n(-1)} divided by the old slope.',
-              '${_n(-1)} ÷ ${_n(m)} = ${_n(answer)}.',
+              '${_n(-1)} ÷ ${_n(m)} $eqSign ${_n(answer)}.',
               'The slope is ${_n(answer)}.',
             ],
       kind == 'parallel'
@@ -1704,11 +1705,11 @@ List<MathExercise> _volMore() {
   const sphR = 2;
   final sphV = 4 * 3.14 * sphR * sphR * sphR / 3;
   out.add(make(
-    'A sphere has radius $sphR cm. Using 3.14 for pi, what is its volume, in cubic cm?',
+    'A sphere has radius $sphR cm. Using 3.14 for pi, what is its volume, in cubic cm? Round your answer to two decimal places.',
     sphV,
     [
       'Volume of a sphere is 4/3 times pi times radius cubed.',
-      '4 × 3.14 × ${sphR * sphR * sphR} ÷ 3 = ${_n(sphV)}.',
+      '4 × 3.14 × ${sphR * sphR * sphR} ÷ 3 ≈ ${_n(sphV)}.',
       'The volume is ${_n(sphV)} cubic cm.',
     ],
     'Cube the radius first.',

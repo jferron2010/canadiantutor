@@ -1273,7 +1273,7 @@ List<MathExercise> _moreDistance() {
       'x10dis${i + 11}',
       Strand.spatial,
       'Distance between two points',
-      'Which pair of points is farther apart, (${_si(ax)}, ${_si(ay)}) and (${_si(bx)}, ${_si(by)}), or (${_si(cx)}, ${_si(cy)}) and (${_si(dx2)}, ${_si(dy2)})? Give the greater distance.',
+      'Which pair of points is farther apart, (${_si(ax)}, ${_si(ay)}) and (${_si(bx)}, ${_si(by)}), or (${_si(cx)}, ${_si(cy)}) and (${_si(dx2)}, ${_si(dy2)})? Give the greater distance, rounded to two decimal places.',
       ans,
       [
         'The first distance is ${_f(d1)} and the second distance is ${_f(d2)}.',
@@ -1851,11 +1851,11 @@ List<MathExercise> _moreSlope() {
       'x10slo${i + 11}',
       Strand.spatial,
       'Slope of a line',
-      'A ramp rises $rise metres over a horizontal distance of $run metres. What is the slope of the ramp?',
+      'A ramp rises $rise metres over a horizontal distance of $run metres. What is the slope of the ramp? Round your answer to two decimal places.',
       ans,
       [
         'Slope is rise over run.',
-        'Slope = $rise ÷ $run = ${_f(ans)}.',
+        'Slope = $rise ÷ $run ${(ans * 100).round() / 100 == ans ? '=' : '≈'} ${_f(ans)}.',
         'The slope of the ramp is ${_f(ans)}.',
       ],
       'Slope equals rise divided by run.',
